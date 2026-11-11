@@ -4,6 +4,7 @@
 - [Roadmap](Roadmap)
 - [0~5단계 (핵심)](Steps-0-to-5)
 - [6~11단계](Steps-6-to-11)
+- [0단계 설계](Step-0-Design)
 
 **설계**
 - [Project Design Baseline](Project-Design-Baseline)
