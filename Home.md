@@ -576,7 +576,7 @@ Windows에서 사용자가 PowerShell을 사용하고 있다면 PowerShell 문�
 - 학습 설계서 확정, 로드맵 0~11단계로 재편 (2026-11-11)
 - Project Design Baseline 확정 (2026-11-11, 0-1)
 - 0단계 전체 설계 완료 (2026-11-11): [0단계 설계](Step-0-Design)
-- **0단계 구현 완료 (2026-11-12):** 코드 골격, Snowflake, 측정 환경, 데이터 생성기, 알림과 장애 훈련, CI. 결과는 [아키텍처 진화 기록](Architecture-Evolution#0단계-기반과-측정-환경-2026-11-12-완료), 실험은 [#2](https://github.com/guseoh/large-scale-board/issues/2)(H-01 적재 방식), [#3](https://github.com/guseoh/large-scale-board/issues/3)(MySQL 중단 훈련), PR {{PR}}.
+- **0단계 구현 완료 (2026-11-12):** 코드 골격, Snowflake, 측정 환경, 데이터 생성기, 알림과 장애 훈련, CI. 결과는 [아키텍처 진화 기록](Architecture-Evolution#0단계-기반과-측정-환경-2026-11-12-완료), 실험은 [#2](https://github.com/guseoh/large-scale-board/issues/2)(H-01 적재 방식), [#3](https://github.com/guseoh/large-scale-board/issues/3)(MySQL 중단 훈련), PR [#4](https://github.com/guseoh/large-scale-board/pull/4).
 
 **다음은 0단계 학습 정리, 그다음 1단계(회원과 인증)다.** 1단계부터는 Claude가 정답 코드를 주고 직접 구현한다. 1단계에서 먼저 정할 것: 앱의 시간대 처리(JVM UTC 고정 또는 `Instant`), 엔티티 공통 상위 클래스(`Persistable`), 응답 DTO의 ID 문자열화, 필터 예외의 오류 응답 형식.
 
