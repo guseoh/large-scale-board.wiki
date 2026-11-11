@@ -4,8 +4,6 @@
 
 ## 0단계. 기반과 측정 환경
 
-> 전체 설계는 [0단계 설계](Step-0-Design)에 있다.
-
 > 상세 설계: [0단계 설계](Step-0-Design)
 
 - **구현:** [Project Design Baseline](Project-Design-Baseline)(Actor, Use Case, 비즈니스 규칙, 도메인 맵, 초기 ERD, API 후보). 경량 DDD 패키지 골격과 ArchUnit 규칙. Snowflake ID 생성기. Compose에 Prometheus, Grafana, mysqld-exporter, k6 추가. 데이터 생성기 모듈. 구조화 로그(JSON)와 요청 추적 ID(MDC), 공통 예외 처리. GitHub Actions로 테스트 자동 실행(배포 없음).
