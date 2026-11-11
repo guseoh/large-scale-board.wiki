@@ -458,7 +458,6 @@ Wiki는 모든 사소한 Spring 개념을 기록하는 노트가 아니다. 채�
 | [Steps-6-to-11](Steps-6-to-11) | 6~11단계 상세 |
 | [Step-0-Design](Step-0-Design) | 0단계 전체 설계 (0-2~0-6, 설계 결정 19개) |
 | [Project-Design-Baseline](Project-Design-Baseline) | 구현 전 설계 기준선 (확정) |
-| [Step-0-Design](Step-0-Design) | 0단계 전체 설계 (0-2 ~ 0-6) |
 | [System-Scope-and-Data-Model](System-Scope-and-Data-Model) | 시스템 범위, PK·샤드 키·인덱스 |
 | [Experiment-Environment](Experiment-Environment) | Compose 구성, 자원 제한, 데이터 생성 규칙 |
 | [Performance-and-Failure-Practice](Performance-and-Failure-Practice) | DB 성능 측정 절차, 대시보드, 장애 훈련, 실험 종류 |
@@ -566,8 +565,6 @@ Windows에서 사용자가 PowerShell을 사용하고 있다면 PowerShell 문�
 - 실행 베이스라인 검증 (2026-08-26): Spring Boot 8081 → HikariCP/JPA → MySQL 3310
 - 학습 설계서 확정, 로드맵 0~11단계로 재편 (2026-11-11)
 - Project Design Baseline 확정 (2026-11-11, 0-1)
-- 0단계 전체 설계 완료 (2026-11-11): [0단계 설계](Step-0-Design)
-
 - 0단계 전체 설계 완료 (2026-11-11): [0단계 설계](Step-0-Design)
 
 **다음은 0단계 구현이다.** 0-2~0-6의 설계는 [0단계 설계](Step-0-Design)에 한 번에 정리했고, 구현은 그 문서의 17절 순서(A 코드 골격 → B ID → C 측정 환경 → D 데이터 → E 운영 기초)로 진행한다. 0단계에는 비즈니스 테이블을 만들지 않고, 이후 모든 실험이 올라설 바닥만 만든다.
