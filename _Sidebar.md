@@ -8,6 +8,7 @@
 
 **설계**
 - [Project Design Baseline](Project-Design-Baseline)
+- [0단계 설계](Step-0-Design)
 - [시스템 범위와 데이터 모델](System-Scope-and-Data-Model)
 - [코드 구조: 경량 DDD](Code-Structure-DDD)
 - [아키텍처 진화 기록](Architecture-Evolution)
