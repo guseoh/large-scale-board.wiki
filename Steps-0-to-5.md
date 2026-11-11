@@ -5,6 +5,7 @@
 ## 0단계. 기반과 측정 환경
 
 > 상세 설계: [0단계 설계](Step-0-Design)
+> 상태: **구현 완료 (2026-11-12)** · 결과: [아키텍처 진화 기록](Architecture-Evolution#0단계-기반과-측정-환경-2026-11-12-완료) · 실험: [#2](https://github.com/guseoh/large-scale-board/issues/2), [#3](https://github.com/guseoh/large-scale-board/issues/3)
 
 - **구현:** [Project Design Baseline](Project-Design-Baseline)(Actor, Use Case, 비즈니스 규칙, 도메인 맵, 초기 ERD, API 후보). 경량 DDD 패키지 골격과 ArchUnit 규칙. Snowflake ID 생성기. Compose에 Prometheus, Grafana, mysqld-exporter, k6 추가. 데이터 생성기 모듈. 구조화 로그(JSON)와 요청 추적 ID(MDC), 공통 예외 처리. GitHub Actions로 테스트 자동 실행(배포 없음).
 - **설계 결정과 대안:** 패키지 구조(도메인별 대 계층별). ID 생성(Snowflake 대 AUTO_INCREMENT 대 UUID). 스키마 관리(직접 DDL 대 ddl-auto 대 Flyway).

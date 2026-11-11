@@ -5,6 +5,7 @@
 - [0~5단계 (핵심)](Steps-0-to-5)
 - [6~11단계](Steps-6-to-11)
 - [0단계 설계](Step-0-Design)
+- [0단계 용량 계산](Step-0-Capacity)
 
 **설계**
 - [Project Design Baseline](Project-Design-Baseline)
@@ -21,3 +22,6 @@
 - [Spring·JPA 학습 배치](Spring-JPA-Learning-Map)
 - [네트워크·인프라·JVM](Network-Infra-JVM)
 - [테스트 전략](Test-Strategy)
+
+**운영**
+- [런북: MySQL 중단](Runbook-MySQL-Down)

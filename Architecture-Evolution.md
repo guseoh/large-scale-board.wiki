@@ -10,6 +10,56 @@
 
 **시스템 디자인 학습:** 각 단계 시작 때 Claude가 해당 문제의 일반적인 설계 방법(요구사항 정리, 규모 추정, 데이터 모델, 병목과 대안)을 설명하고, 단계가 끝나면 직접 만든 구조를 그 틀로 다시 설명해 본다.
 
+---
+
+## 0단계: 기반과 측정 환경 (2026-11-12 완료)
+
+### 아키텍처 스냅샷
+
+```mermaid
+flowchart LR
+    k6[k6<br/>CPU 2코어] -->|HTTP :8081| app[Spring Boot 앱<br/>호스트 bootRun<br/>Tomcat 200]
+    app -->|JDBC, HikariCP 10<br/>획득 1s, 소켓 10s| mysql[(MySQL 8.4<br/>CPU 2코어, 1.5GB<br/>버퍼 풀 512MB)]
+    exporter[mysqld-exporter] --> mysql
+    prom[Prometheus<br/>5초 수집, 알림 규칙 5개] -->|:8082 관리 포트| app
+    prom --> exporter
+    k6 -->|remote write| prom
+    grafana[Grafana<br/>대시보드 3종] --> prom
+    datagen[datagen] -->|CSV, LOAD DATA INFILE| mysql
+    snap[(ds-v0 보관본<br/>tar.gz)] -.복원.-> mysql
+```
+
+- 요청은 8081, 지표는 8082. 요청 스레드가 고갈돼도 지표 수집은 끊기지 않는다([ADR-007](ADR-007-DB-Timeouts-and-Management-Port)).
+- 앱은 호스트에서 제한 없이 돌고 MySQL만 자원을 제한했다. 0~3단계의 병목이 MySQL 쪽에서 먼저 나타나도록 한 구성이다.
+- 비즈니스 테이블은 없다. H-01 실험 테이블 `exp_load_article`(ds-v0, 100만 건)만 있다.
+
+### ADR
+
+| ADR | 결정 |
+| --- | --- |
+| [ADR-001](ADR-001-Package-and-Gradle) | 도메인별 패키지(경량 DDD)와 ArchUnit 규칙, Gradle 하위 프로젝트 `board-id`·`datagen` |
+| [ADR-002](ADR-002-Error-Response) | 오류 응답은 ProblemDetail + `code`·`traceId`·`errors`, DB 장애는 503 |
+| [ADR-003](ADR-003-Request-Trace-Id) | 요청 추적 ID는 직접 만든 필터와 MDC(`X-Request-Id`) |
+| [ADR-004](ADR-004-Snowflake-Id) | Snowflake ID, 노드 ID 설정 주입, 저장 전 할당과 `Persistable` |
+| [ADR-005](ADR-005-Id-As-String) | API 응답의 ID는 문자열 |
+| [ADR-006](ADR-006-Dataset-Load-and-Snapshot) | CSV + `LOAD DATA` 적재, 볼륨 압축 보관 |
+| [ADR-007](ADR-007-DB-Timeouts-and-Management-Port) | DB 타임아웃(획득 1초, 소켓 10초)과 관리 포트 분리 |
+
+### 용량 계산 (상세: [0단계 용량 계산](Step-0-Capacity))
+
+| 항목 | 값 |
+| --- | --- |
+| DB 왕복 한 번의 비용 | 약 0.9ms (호스트 앱 → Docker Desktop → MySQL) |
+| `/ping/db` 최대 처리량 | 약 4,200건/초 |
+| 첫 번째 병목 | **HikariCP 풀(10개)**. 초당 약 3,000건에서 풀이 찬다 |
+| `/ping` 최대 처리량 | 6,000건/초 이상. 앱보다 k6(CPU 2코어)가 먼저 포화 |
+| 대량 적재 | `LOAD DATA` 100만 건 64.6초, JDBC 배치 91.1초, JPA 배치 없음 약 20.7분 |
+
+### 실험과 장애 훈련
+
+- [#2](https://github.com/guseoh/large-scale-board/issues/2) H-01 100만 건 적재 방식 비교: JPA 배치 없음이 JDBC 배치보다 약 13.7배 느림(가설 채택).
+- [#3](https://github.com/guseoh/large-scale-board/issues/3) MySQL 중단 장애 훈련: 기본 설정에서 DB와 무관한 API까지 87% 실패, 지표 수집도 끊김. 타임아웃과 관리 포트 분리 후 해소. [런북](Runbook-MySQL-Down).
+
 
 ---
 

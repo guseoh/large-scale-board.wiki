@@ -56,6 +56,20 @@
 | 외래 키 | DB 외래 키 제약을 걸지 않고 ID 참조 + 애플리케이션 검사 | 샤드가 다르면 쓸 수 없고 외래 키 검사가 부모 행에 락을 걸어 경합을 만든다. 대가는 고아 데이터(4단계에서 외래 키를 걸었을 때와 비교) |
 | 인기글 점수 | 좋아요 × 3 + 댓글 × 2 + 조회 × 1, 일 단위 상위 10건, 최근 7일 조회 | 가중치는 6단계에서 조정할 수 있다 |
 
+## 0단계 구현에서 정한 결정 (2026-11-12)
+
+| 결정 | 내용 | 근거 |
+| --- | --- | --- |
+| 코드 구조 강제 | ArchUnit R1~R6, 규칙을 어긴 픽스처로 규칙 자체를 검증 | [ADR-001](ADR-001-Package-and-Gradle) |
+| 오류 응답 | ProblemDetail + `code`·`traceId`·`errors`, DB 장애는 503 `DB_UNAVAILABLE` | [ADR-002](ADR-002-Error-Response) |
+| 요청 추적 | `X-Request-Id` 필터와 MDC, 32자리 16진수 | [ADR-003](ADR-003-Request-Trace-Id) |
+| ID | Snowflake, 노드 ID 설정 주입, 저장 전 할당 + `Persistable` | [ADR-004](ADR-004-Snowflake-Id), H-01 |
+| ID 직렬화 | API 응답의 ID는 문자열 | [ADR-005](ADR-005-Id-As-String) |
+| 적재와 보관 | CSV + `LOAD DATA INFILE`, MySQL 볼륨 압축 보관(보관 전 바이너리 로그 정리) | [ADR-006](ADR-006-Dataset-Load-and-Snapshot), H-01 |
+| DB 타임아웃 | HikariCP 획득 1초, JDBC 연결 3초·소켓 10초 | [ADR-007](ADR-007-DB-Timeouts-and-Management-Port), MySQL 중단 훈련 |
+| 관리 포트 | 지표·헬스는 8082, 요청은 8081 | [ADR-007](ADR-007-DB-Timeouts-and-Management-Port) |
+| 작업 방식 | 0단계는 Claude가 구현했고, 1단계부터는 Claude가 정답 코드를 주고 사용자가 구현한다. 단계가 끝날 때마다 그 단계의 개념을 학습·정리한다 | 0단계는 인프라 바닥이라 빠르게 만들고, 비즈니스 단계는 직접 구현하며 배운다 |
+
 ---
 
 [← Home](Home) · [로드맵](Roadmap) · [Project Design Baseline](Project-Design-Baseline)

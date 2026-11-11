@@ -1,6 +1,8 @@
 # 0단계 설계: 기반과 측정 환경
 
-> 기준일: 2026-11-11 · 상태: **설계 완료, 구현 전** · 브랜치: `phase/0-foundation`
+> 기준일: 2026-11-11 · 상태: **구현 완료 (2026-11-12)** · 브랜치: `phase/0-foundation`
+>
+> 구현 중 바뀐 설계는 본문을 고치지 않고 [21절](#21-구현-결과와-설계-변경-2026-11-12)에 모았다. 되돌리기 어려운 결정은 [아키텍처 진화 기록](Architecture-Evolution)의 ADR로 옮겼다.
 >
 > 0단계의 남은 작업(0-2~0-6)을 한 번에 설계한 문서다. [Project Design Baseline](Project-Design-Baseline)의 11절을 구체화한 것이며, 구현은 이 문서를 기준으로 한다. 구현 중 설계가 바뀌면 이 문서를 먼저 고친다.
 
@@ -476,14 +478,14 @@ CI만은 A가 끝난 직후에 먼저 붙여도 된다. 이후 커밋이 모두 
 
 **완료 조건**
 
-- [ ] ArchUnit 규칙이 통과하고, 규칙을 어긴 예제에서는 실패한다.
-- [ ] 오류 응답이 모든 경우에 같은 형식이고 `traceId`로 로그를 찾을 수 있다.
-- [ ] Snowflake 테스트가 통과한다.
-- [ ] k6로 `/ping`, `/ping/db`에 부하를 걸어 대시보드에서 TPS, p99, 커넥션 풀을 본다.
-- [ ] 같은 시드로 만든 CSV의 체크섬이 같다.
-- [ ] `ds-v0`을 보관하고 복원해 행 수가 일치한다. 절차가 문서로 있다.
-- [ ] MySQL 중단을 알림으로 탐지하고, 타임아웃을 적용한 뒤 다시 주입해 개선을 확인했다.
-- [ ] GitHub Actions에서 테스트가 통과한다.
+- [x] ArchUnit 규칙이 통과하고, 규칙을 어긴 예제에서는 실패한다.
+- [x] 오류 응답이 모든 경우에 같은 형식이고 `traceId`로 로그를 찾을 수 있다.
+- [x] Snowflake 테스트가 통과한다.
+- [x] k6로 `/ping`, `/ping/db`에 부하를 걸어 대시보드에서 TPS, p99, 커넥션 풀을 본다.
+- [x] 같은 시드로 만든 CSV의 체크섬이 같다.
+- [x] `ds-v0`을 보관하고 복원해 행 수가 일치한다. 절차가 문서로 있다.
+- [x] MySQL 중단을 알림으로 탐지하고, 타임아웃을 적용한 뒤 다시 주입해 개선을 확인했다.
+- [x] GitHub Actions에서 테스트가 통과한다.
 
 **산출물**
 
@@ -512,7 +514,7 @@ flowchart LR
 
 ## 19. 구현할 때 확인할 것
 
-버전에 따라 달라질 수 있어 구현 시점에 공식 문서로 확인한다.
+버전에 따라 달라질 수 있어 구현 시점에 공식 문서로 확인한다. **확인 결과(2026-11-12)는 아래 표에 있다.**
 
 - Spring Boot 4.1의 스타터 이름(테스트 스타터 포함)과 ArchUnit 최신 버전.
 - Tomcat 스레드 지표를 노출하는 설정 이름(`server.tomcat.mbeanregistry.enabled`).
@@ -520,6 +522,16 @@ flowchart LR
 - mysqld-exporter의 접속 정보 전달 방식(설정 파일과 실행 인자).
 - k6의 Prometheus remote write 출력 옵션 이름과 Prometheus 쪽 수신 플래그.
 - Prometheus, Grafana, k6, mysqld-exporter 이미지의 고정할 태그.
+
+| 항목 | 확인 결과 |
+| --- | --- |
+| 스타터·테스트 | Spring Boot 4.1.0. `WebMvcTest`·`AutoConfigureMockMvc`는 `org.springframework.boot.webmvc.test.autoconfigure`. `FilterRegistrationBean`은 `org.springframework.boot.web.servlet`. 테스트에서 지표 내보내기를 켜는 `@AutoConfigureMetrics`는 `org.springframework.boot.micrometer.metrics.test.autoconfigure`(`spring-boot-starter-actuator-test`에 포함) |
+| ArchUnit | 1.5.1 (코어만 사용) |
+| Tomcat 스레드 지표 | `server.tomcat.mbeanregistry.enabled=true` |
+| MySQL 8.4.11 | `secure_file_priv` = `/var/lib/mysql-files/`, `innodb_flush_method` = `O_DIRECT`, 바이너리 로그 기본 켜짐(`sync_binlog=1`) |
+| mysqld-exporter | v0.21.0. `--mysqld.address`, `--mysqld.username` 인자 + 환경 변수 `MYSQLD_EXPORTER_PASSWORD` |
+| k6 remote write | k6 2.3.0. `K6_OUT=experimental-prometheus-rw`, `K6_PROMETHEUS_RW_SERVER_URL`, `K6_PROMETHEUS_RW_TREND_STATS`. 시간 지표는 초 단위. Prometheus는 `--web.enable-remote-write-receiver` |
+| 이미지 태그 | Prometheus v3.15.1, Grafana 13.3.0, k6 2.3.0, mysqld-exporter v0.21.0, alpine 3.24.3(보관·복원 보조) |
 
 ---
 
@@ -532,6 +544,33 @@ flowchart LR
 | 앱 컨테이너화와 자원 제한, 노드 ID 분리, JSON 로그 | 4 |
 | 비동기 구간의 추적 ID 전달, Micrometer Tracing 재검토 | 5~6 |
 | 샤드 선택 시 ID 하위 비트 쏠림 대응 | 9 |
+| 앱의 시간대 처리(JVM UTC 고정 또는 `Instant`), 응답 DTO의 ID 문자열화 | 1 |
+| 드라이버 부수 왕복(`SET autocommit`, `SELECT @@session.transaction_read_only`) 줄이기 | 1~2 |
+| 커넥션 획득 1초의 비용(풀 고갈 훈련), 서킷 브레이커 검토 | 2, 6 |
+
+---
+
+## 21. 구현 결과와 설계 변경 (2026-11-12)
+
+구현하면서 설계와 달라진 점과, 설계에 없던 것을 모았다.
+
+| 절 | 설계 | 구현 | 이유 |
+| --- | --- | --- | --- |
+| 9 MySQL 설정 | `infra/mysql/conf.d`를 마운트 | 기동할 때 컨테이너 안으로 복사해 권한 644로 둔다(엔트리포인트 감쌈) | Windows에서 마운트한 파일은 권한 777로 보여 MySQL이 "World-writable config file … is ignored"로 무시했다(버퍼 풀이 128MB로 떠 있었다). Compose `configs`의 `mode`도 적용되지 않았다 |
+| 9 앱 지표 | 요청 포트에서 수집 | **관리 포트 8082 분리** | 장애 훈련에서 요청 스레드가 고갈되자 지표 수집도 끊겼다([ADR-007](ADR-007-DB-Timeouts-and-Management-Port)) |
+| 11 생성 기간 | 기준 시각에서 과거 365일 | 기준 시각 2026-11-01에서 과거 **300일** | Snowflake 기준 시각(2026-01-01) 이전은 ID로 표현할 수 없다. 범위를 넘으면 생성기가 시작부터 오류를 낸다 |
+| 11 결정성 | 같은 시드 → 같은 데이터 | **같은 시드 + 같은 행 수** → 같은 데이터 | 행 수가 생성 시각의 평균 간격을 정한다. 매니페스트에 행 수를 함께 적는다 |
+| 11 적재 | CSV 폴더를 `secure_file_priv`에 마운트 | 읽기·쓰기로 마운트, `board` 계정에 `FILE` 권한 | 읽기 전용이면 MySQL 엔트리포인트가 폴더 소유자를 바꾸다 실패해 기동하지 못한다. 서버 쪽 `LOAD DATA INFILE`은 `FILE` 권한이 필요하다 |
+| 11 보관 | 볼륨을 그대로 압축 | 보관 전에 바이너리 로그 정리 | 실험 반복으로 로그가 7.8GB 쌓여 볼륨이 8.8GB였다(데이터 0.8GB). 정리 후 보관본 201MB |
+| 12 H-01 | 100만 건 x 6방식 | 느린 방식(A, A', B')은 10만 건으로 재고 환산 | 설계의 중단 조건(30분). A'는 100만 건이면 약 39분 |
+| 12 시간대 | (언급 없음) | datagen JVM 기본 시간대를 UTC로 고정 | `hibernate.jdbc.time_zone=UTC`가 `LocalDateTime`을 KST로 보고 바꿔 JPA로 넣은 값만 9시간 밀렸다. **앱도 같은 설정이라 1단계에서 정한다** |
+| 13 타임아웃 | HikariCP 3초 + JDBC 연결·소켓 타임아웃 | **획득 1초**, 검증 0.75초, 연결 3초, 소켓 10초 | 초당 100건 x 3초 = 300 > Tomcat 200이라 3초로도 DB와 무관한 API까지 멈췄다(리틀의 법칙) |
+| 14 알림 | 5개 규칙 | 같음. 단 지표 수집을 관리 포트로 옮긴 뒤에야 HikariTimeout이 동작했다 | 탐지 순서: HikariTimeout 5~8초 → MySQLDown 20~23초 → HikariPending 33~35초 → HighErrorRate 70~73초 |
+| 15 CI | 테스트만 | 같음. 첫 실행 85초 성공(Testcontainers 포함) | `gradlew`는 이미 실행 권한이 있었다 |
+
+**설계에 없던 산출물:** `scripts/h01.ps1`(H-01 반복 실행과 SQL 문장 수 측정), `scripts/drill-mysql.ps1`(장애 주입과 시각 기록), `loadtest/scenarios/drill-mysql.js`.
+
+**측정 도구에서 배운 규칙**([0단계 용량 계산](Step-0-Capacity) 6절): 주 지표는 서버 히스토그램이고 k6 p99는 보조다. k6 한도는 초당 약 6,500건이다. 1ms 미만은 히스토그램과 HikariCP 사용 시간 지표로 구분되지 않는다. Git Bash에서 k6를 실행하면 `MSYS_NO_PATHCONV=1`이 필요하다.
 
 ---
 
