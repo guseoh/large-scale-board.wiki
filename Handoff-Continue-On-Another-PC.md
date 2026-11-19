@@ -18,6 +18,8 @@
 | 0단계 기록 | ADR 7건([Decisions](Decisions)), 실험 Issue [#2](https://github.com/guseoh/large-scale-board/issues/2)·[#3](https://github.com/guseoh/large-scale-board/issues/3), [용량 계산](Step-0-Capacity), [런북](Runbook-MySQL-Down) |
 | 0단계 학습 정리 | **vault 문서로 작성 완료**(5개 묶음 + README). 아래 6절 |
 | **1단계 학습 설계** | 완료. vault의 [목표와 학습 커리큘럼](https://github.com/guseoh/cs/blob/main/Project/Large-Board/00.%20%EB%AA%A9%ED%91%9C%EC%99%80%20%ED%95%99%EC%8A%B5%20%EC%BB%A4%EB%A6%AC%ED%81%98%EB%9F%BC.md). 열린 결정 6개를 **모두 제안대로 확정**([Decisions](Decisions#1단계-시작에서-정한-결정-2026-11-14)) |
+| **작업 분담(2026-11-19 합의)** | **1~2단계는 다른 PC**에서 진행하고 Wiki와 진행표를 최신화한다. **3단계부터는 원래의 이 채팅 세션**에서 이어서 진행한다. 3단계 이후의 `Step-N-Plan`은 **착수 직전에 이 세션에서 작성**한다 |
+| **2단계 학습 설계** | 완료. [2단계 상세 설계](Step-2-Plan)(스텝 19개, 진행표) |
 | **1단계 구현** | **시작 직전.** 1-A-1(시간 문제 탐침)의 코드를 제시했고 사용자의 실행 결과를 기다리는 중이다 |
 | 1단계 브랜치 | `phase/1-member-auth`는 **아직 만들어지지 않았다**(2026-11-19 로컬 저장소 확인: `main`, 변경 없음) |
 | 저장소 `README.md`·`docs/` | **과거(Phase 0~13, Pure Java 시절) 문서**다. 지금 기준이 아니다. 기준은 이 Wiki다(동기화는 할 일 목록에 있음) |
@@ -241,6 +243,34 @@ AI: 결과 해석 → 다음 스텝   (막히면 에러 원문을 붙여 원인�
 - [ ] 새 AI 세션에 7절 프롬프트를 붙였고, AI가 **현재 지점을 먼저 보고**했다.
 - [ ] [1단계 진행표](Step-1-Plan#2-진행표-이-표를-갱신한다)의 "마지막 완료 스텝"을 확인했다.
 
+## 12. 단계를 끝낼 때 Wiki를 최신화하는 체크리스트
+
+> **왜 필요한가.** 1~2단계는 다른 PC에서 진행하고, 3단계부터는 이 채팅 세션이 이어받는다. 이 세션은 **Wiki만 읽고 상태를 파악**하므로, 단계를 끝낼 때마다 아래를 **모두** 갱신해야 한다. 빠지면 다음 세션이 오래된 정보로 시작한다.
+
+**단계 N을 끝낼 때(PR 병합 직후):**
+
+| # | 갱신할 것 | 내용 |
+| --- | --- | --- |
+| 1 | `Step-N-Plan` 진행표 | 모든 스텝 ✅, 날짜·메모, "마지막 완료 스텝", §11 Issue·ADR 표에 **실제 링크와 번호** |
+| 2 | [Roadmap](Roadmap#진행-현황) | 진행 현황 행(상태 ✅, PR 번호, 병합일), 진행 상황 문장 |
+| 3 | [Home](Home) §15 | 완료 항목에 단계 N 추가, **다음 진행 지점** 교체 |
+| 4 | 이 페이지 §2 스냅샷, §4 다음에 할 일 | main HEAD 해시, 단계 N 완료, 다음 지점(예: 3단계 착수 전) |
+| 5 | [Architecture-Evolution](Architecture-Evolution) | 단계 N 스냅샷(아키텍처 변화), ADR 링크, 용량 계산 요약 |
+| 6 | ADR 페이지 신규 + [Decisions](Decisions) | `ADR-0NN-...` 파일, Decisions 표에 행 추가(결정을 바꿀 때는 새 ADR을 쓰고 이 표를 고친다) |
+| 7 | 용량 계산·런북 페이지 | `Step-N-Capacity`(실측), 장애 훈련 런북, [사이드바](_Sidebar) 링크 |
+| 8 | 실험 Issue | 코멘트가 아니라 **본문**에 결과(템플릿), Step-N-Plan에서 링크 |
+| 9 | vault 학습 문서 | `Project/Large-Board/N단계/` + vault `Project/Large-Board/README.md` 표의 상태 갱신 |
+| 10 | 설계가 **바뀐 점** | 계획(Step-N-Plan, Steps-0-to-5)과 달라진 설계·가정·수치는 해당 페이지 상단에 "변경" 메모 |
+
+**이 세션(3단계부터)에 돌아올 때 알려 줄 것**(Wiki에 없는 것만):
+
+- 새 PC의 **호스트 사양**과 기준선 재측정 수치(DB 왕복, 풀 포화점)
+- 계획과 달라진 결정·막혔던 지점
+- 로컬에만 있는 상태(데이터셋 버전 `ds-v1a` 보유 여부, 커밋하지 않은 변경)
+- 단계 N의 실험에서 **예상과 달랐던 결과**
+
+**이 세션이 돌아왔을 때 하는 일:** (1) Wiki를 pull해 Handoff §2, `Step-1-Plan`, `Step-2-Plan` 진행표를 읽고 상태를 확인, (2) 저장소의 `main` HEAD와 병합 PR을 확인, (3) 위 전달 사항을 받아 3단계 설계를 조정, (4) **`Step-3-Plan`을 작성**한 뒤 3단계를 시작한다.
+
 ---
 
-[← Home](Home) · [Roadmap](Roadmap) · [1단계 상세 설계](Step-1-Plan)
+[← Home](Home) · [Roadmap](Roadmap) · [1단계 상세 설계](Step-1-Plan) · [2단계 상세 설계](Step-2-Plan)

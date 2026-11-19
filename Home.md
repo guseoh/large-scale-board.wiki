@@ -469,6 +469,7 @@ Wiki는 모든 사소한 Spring 개념을 기록하는 노트가 아니다. 채�
 | --- | --- |
 | [Handoff-Continue-On-Another-PC](Handoff-Continue-On-Another-PC) | 다른 PC에서 이어가기: 현재 상태, 새 PC 준비, 작업 규칙, 새 AI 세션 프롬프트 |
 | [Step-1-Plan](Step-1-Plan) | 1단계 상세 설계와 진행표(스텝 단위) |
+| [Step-2-Plan](Step-2-Plan) | 2단계 상세 설계와 진행표(스텝 단위) |
 | [Roadmap](Roadmap) | 0~11단계 로드맵, 진행 현황, 순서도, 단계 게이트, 기존 Phase와의 대응, 브랜치 이름 |
 | [Steps-0-to-5](Steps-0-to-5) | 0~5단계 상세 (구현, 설계 결정, 실험, 장애 훈련, 완료 조건) |
 | [Steps-6-to-11](Steps-6-to-11) | 6~11단계 상세 |
@@ -590,7 +591,7 @@ Windows에서 사용자가 PowerShell을 사용하고 있다면 PowerShell 문�
 - **0단계 학습 정리 완료 (2026-11-14):** vault `Project/Large-Board/0단계/`(README + A~E 5개 문서). 1단계 학습 설계는 vault `Project/Large-Board/00. 목표와 학습 커리큘럼.md`.
 - **1단계 시작 결정 6개 확정 (2026-11-14):** [Decisions](Decisions#1단계-시작에서-정한-결정-2026-11-14).
 
-**다음은 1단계(회원과 인증)의 1-A-1(시간 문제 탐침)이다.** 정확한 지점과 코드는 [인수인계 §4](Handoff-Continue-On-Another-PC#4-다음에-정확히-무엇을-하나), 스텝별 진행표는 [Step-1-Plan §2](Step-1-Plan#2-진행표-이-표를-갱신한다)에 있다. 1단계에서 먼저 정할 것(시간대 처리 `Instant`, 엔티티 공통 상위 클래스 `Persistable`, 응답 DTO의 ID 문자열화, 필터 예외의 오류 응답 형식)은 [Step-1-Plan §4.2](Step-1-Plan#42-0단계에서-이월되는-항목)의 이월 항목과 연결되어 있다.
+**다음은 1단계(회원과 인증)의 1-A-1(시간 문제 탐침)이다.** 정확한 지점과 코드는 [인수인계 §4](Handoff-Continue-On-Another-PC#4-다음에-정확히-무엇을-하나), 스텝별 진행표는 [Step-1-Plan §2](Step-1-Plan#2-진행표-이-표를-갱신한다), 2단계는 [Step-2-Plan](Step-2-Plan)이다. **1~2단계는 다른 PC에서 진행하고 단계 종료마다 [인수인계 §12](Handoff-Continue-On-Another-PC#12-단계를-끝낼-때-wiki를-최신화하는-체크리스트)대로 Wiki를 최신화하며, 3단계부터는 이 채팅 세션이 이어간다.** 1단계에서 먼저 정할 것(시간대 처리 `Instant`, 엔티티 공통 상위 클래스 `Persistable`, 응답 DTO의 ID 문자열화, 필터 예외의 오류 응답 형식)은 [Step-1-Plan §4.2](Step-1-Plan#42-0단계에서-이월되는-항목)의 이월 항목과 연결되어 있다.
 
 아래는 0단계 계획(완료)이다.
 

@@ -3,6 +3,7 @@
 **이어가기**
 - [인수인계: 다른 PC에서 이어서](Handoff-Continue-On-Another-PC)
 - [1단계 상세 설계·진행표](Step-1-Plan)
+- [2단계 상세 설계·진행표](Step-2-Plan)
 
 **로드맵**
 - [Roadmap](Roadmap)

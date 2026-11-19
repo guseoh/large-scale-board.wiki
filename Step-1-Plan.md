@@ -1,6 +1,8 @@
 # 1단계 상세 설계와 진행표: 회원과 인증
 
-> 작성 2026-11-19 · 브랜치 `phase/1-member-auth`(아직 생성 전) · 상위: [Roadmap](Roadmap) · 인수인계: [Handoff](Handoff-Continue-On-Another-PC)
+> 작성 2026-11-19 · 브랜치 `phase/1-member-auth`(아직 생성 전) · 상위: [Roadmap](Roadmap) · 인수인계: [Handoff](Handoff-Continue-On-Another-PC) · 다음: [2단계](Step-2-Plan)
+>
+> **작업 분담:** 1~2단계는 다른 PC에서 진행하고 Wiki·진행표를 최신화한다. 3단계부터는 이 채팅 세션에서 이어간다. 단계 종료 시 갱신 목록은 [인수인계 §12](Handoff-Continue-On-Another-PC#12-단계를-끝낼-때-wiki를-최신화하는-체크리스트).
 >
 > 이 페이지는 1단계를 **여섯 묶음(1-A~1-F), 스텝 단위**로 쪼갠 실행 계획이자 **진행표**다. 다른 PC나 새 AI 세션에서 "어디까지 했고 다음이 무엇인가"를 이 페이지 하나로 알 수 있게 한다. 단계의 구현·실험 항목은 [0~5단계](Steps-0-to-5)가 정본이고, 여기는 그것을 **실행 순서와 검증 가능한 산출물**로 풀어 쓴다. **설계안(제안)**으로 표시한 부분은 해당 스텝에서 확정·검증한다.
 
@@ -454,7 +456,7 @@ CREATE TABLE refresh_token (
 - [ ] Issue 5건, ADR 5건, 런북 1장, 아키텍처 스냅샷, 용량 계산.
 - [ ] 자가 점검 8문항에 보지 않고 답한다.
 
-**마무리 순서:** 기록 → PR(`[1단계] 회원과 인증`, squash 병합, 본문은 진행한 것만 간단히) → **vault `Project/Large-Board/1단계/`** 학습 문서(0단계와 같은 형식: README + 묶음 문서 5개 안팎: 엔티티와 기반 / 가입과 비밀번호 / Spring Security 구조 / JWT와 토큰 운영 / 실험과 장애 훈련) → 진행표·[Roadmap](Roadmap) 갱신 → 2단계 진입 게이트 확인.
+**마무리 순서:** 기록 → PR(`[1단계] 회원과 인증`, squash 병합, 본문은 진행한 것만 간단히) → **vault `Project/Large-Board/1단계/`** 학습 문서(0단계와 같은 형식: README + 묶음 문서 5개 안팎: 엔티티와 기반 / 가입과 비밀번호 / Spring Security 구조 / JWT와 토큰 운영 / 실험과 장애 훈련) → **[인수인계 §12 체크리스트](Handoff-Continue-On-Another-PC#12-단계를-끝낼-때-wiki를-최신화하는-체크리스트)대로 Wiki 최신화**(진행표·Roadmap·Home·인수인계) → [2단계](Step-2-Plan) 진입 게이트 확인.
 
 ---
 
