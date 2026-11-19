@@ -8,6 +8,8 @@
 >
 > 로드맵의 정본은 [Roadmap](Roadmap) 페이지다(0~11단계). README의 로드맵은 이 페이지에 맞춰 동기화한다. 이 문서는 프로젝트의 방향성, 학습 철학, 설계 원칙, AI 진행 방식, Git/Issue/PR 운영 규칙, 현재 베이스라인과 다음 진행 지점을 정리한다.
 >
+> 2026-11-19 개정: **다른 PC에서 이어가기 위한 [인수인계 페이지](Handoff-Continue-On-Another-PC)와 [1단계 상세 설계·진행표](Step-1-Plan)를 추가**했고, 1단계부터의 진행 방식(채팅에서 구현과 학습, 확장 개념 보강)을 반영했다.
+>
 > 2026-11-11 개정: 14개 Phase 로드맵을 0~11단계로 재편하고, 트랜잭션 실험 트랙·테스트 전략·경량 DDD·아키텍처 진화 기록·Project Design Baseline을 추가했다. 결정의 이유는 [Decisions](Decisions)에 있다.
 
 ---
@@ -278,6 +280,8 @@ Wiki Roadmap
 
 # 8. 현재 코드 베이스라인
 
+> **이 절은 2026-08-26 기준의 초기 상태 기록이다.** 현재 상태(0단계 완료, 1단계 시작 직전)는 [인수인계](Handoff-Continue-On-Another-PC) 2절과 [Roadmap](Roadmap#진행-현황)을 본다.
+
 현재 `main`은 기존 비즈니스 구현을 제거하고 학습을 위한 최소 실행 환경으로 초기화한 상태다.
 
 현재 구성:
@@ -463,7 +467,9 @@ Wiki는 모든 사소한 Spring 개념을 기록하는 노트가 아니다. 채�
 
 | 페이지 | 내용 |
 | --- | --- |
-| [Roadmap](Roadmap) | 0~11단계 로드맵, 기존 Phase와의 대응, 브랜치 이름 |
+| [Handoff-Continue-On-Another-PC](Handoff-Continue-On-Another-PC) | 다른 PC에서 이어가기: 현재 상태, 새 PC 준비, 작업 규칙, 새 AI 세션 프롬프트 |
+| [Step-1-Plan](Step-1-Plan) | 1단계 상세 설계와 진행표(스텝 단위) |
+| [Roadmap](Roadmap) | 0~11단계 로드맵, 진행 현황, 순서도, 단계 게이트, 기존 Phase와의 대응, 브랜치 이름 |
 | [Steps-0-to-5](Steps-0-to-5) | 0~5단계 상세 (구현, 설계 결정, 실험, 장애 훈련, 완료 조건) |
 | [Steps-6-to-11](Steps-6-to-11) | 6~11단계 상세 |
 | [Step-0-Design](Step-0-Design) | 0단계 전체 설계 (0-2~0-6, 설계 결정 19개) |
@@ -498,6 +504,8 @@ Wiki는 모든 사소한 Spring 개념을 기록하는 노트가 아니다. 채�
 | Issue / PR / Wiki 정리 지원, 시스템 디자인 일반 해법 설명 | |
 
 > 이전 방식(AI가 힌트를 주고 사용자가 답하며 진행, 코드를 바로 주지 않음)은 **폐기**하고 위 방식으로 대체했다.
+
+**1단계부터의 진행 방식(2026-11-14 확정):** 코드 구현과 학습을 **이 채팅에서 한 스텝씩** 함께 진행한다. AI는 정답 코드와 함께 왜 필요한가, 내부 동작, 대안과 비용, 틀리는 조건을 구체적으로 설명하고 **확장 개념을 보강**한다. 제시하는 코드는 저장소 복사본에서 먼저 실행해 확인한 것이다. 사용자는 직접 입력·실행하고 결과를 알려 준다. AI는 사용자 요청 없이 프로젝트 소스를 수정하지 않는다. 자세한 운영은 [인수인계 §8](Handoff-Continue-On-Another-PC#8-작업-규칙-정본-요약)이다.
 
 ## 설명 순서
 
@@ -545,6 +553,7 @@ Windows에서 사용자가 PowerShell을 사용하고 있다면 PowerShell 문�
 
 새 AI 세션에서 `large-scale-board`를 이어갈 때 다음 순서로 확인한다.
 
+0. **다른 PC나 새 AI 세션이라면 먼저 [인수인계: 다른 PC에서 이어서](Handoff-Continue-On-Another-PC)를 읽고 그 7절 프롬프트로 시작한다.** (AI 메모리는 PC에 묶여 있다)
 1. Wiki Home(이 문서)을 읽는다.
 2. [Roadmap](Roadmap)과 현재 단계의 상세 페이지, [Project Design Baseline](Project-Design-Baseline)을 읽는다.
 3. README의 로드맵이 Wiki Roadmap과 같은지 확인한다.
@@ -578,7 +587,10 @@ Windows에서 사용자가 PowerShell을 사용하고 있다면 PowerShell 문�
 - 0단계 전체 설계 완료 (2026-11-11): [0단계 설계](Step-0-Design)
 - **0단계 구현 완료 (2026-11-12):** 코드 골격, Snowflake, 측정 환경, 데이터 생성기, 알림과 장애 훈련, CI. 결과는 [아키텍처 진화 기록](Architecture-Evolution#0단계-기반과-측정-환경-2026-11-12-완료), 실험은 [#2](https://github.com/guseoh/large-scale-board/issues/2)(H-01 적재 방식), [#3](https://github.com/guseoh/large-scale-board/issues/3)(MySQL 중단 훈련), PR [#4](https://github.com/guseoh/large-scale-board/pull/4).
 
-**다음은 0단계 학습 정리, 그다음 1단계(회원과 인증)다.** 1단계부터는 Claude가 정답 코드를 주고 직접 구현한다. 1단계에서 먼저 정할 것: 앱의 시간대 처리(JVM UTC 고정 또는 `Instant`), 엔티티 공통 상위 클래스(`Persistable`), 응답 DTO의 ID 문자열화, 필터 예외의 오류 응답 형식.
+- **0단계 학습 정리 완료 (2026-11-14):** vault `Project/Large-Board/0단계/`(README + A~E 5개 문서). 1단계 학습 설계는 vault `Project/Large-Board/00. 목표와 학습 커리큘럼.md`.
+- **1단계 시작 결정 6개 확정 (2026-11-14):** [Decisions](Decisions#1단계-시작에서-정한-결정-2026-11-14).
+
+**다음은 1단계(회원과 인증)의 1-A-1(시간 문제 탐침)이다.** 정확한 지점과 코드는 [인수인계 §4](Handoff-Continue-On-Another-PC#4-다음에-정확히-무엇을-하나), 스텝별 진행표는 [Step-1-Plan §2](Step-1-Plan#2-진행표-이-표를-갱신한다)에 있다. 1단계에서 먼저 정할 것(시간대 처리 `Instant`, 엔티티 공통 상위 클래스 `Persistable`, 응답 DTO의 ID 문자열화, 필터 예외의 오류 응답 형식)은 [Step-1-Plan §4.2](Step-1-Plan#42-0단계에서-이월되는-항목)의 이월 항목과 연결되어 있다.
 
 아래는 0단계 계획(완료)이다.
 
