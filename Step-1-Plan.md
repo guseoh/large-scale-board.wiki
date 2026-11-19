@@ -476,6 +476,7 @@ CREATE TABLE refresh_token (
 | main에 **없는** 것 | 1-B 가입 API main 코드 5개와 그것에 의존하는 테스트 4개(`PasswordPolicyTest`, `SignUpRequestTest`, `MemberControllerTest`, `MemberSignUpServiceTest`) |
 | 정답 참조 | 브랜치 **`ref/1-b-answer`**(검증된 정답 main + 테스트 전체, 86개 통과) |
 | 이어서 할 일 | [인수인계 §4.1](Handoff-Continue-On-Another-PC#41-1-b-이어서-하는-법) |
+| 작업 PC | **1-B부터 다른 PC에서 이어서 진행**(2026-11-19 합의). 새 PC 준비는 [인수인계 §5](Handoff-Continue-On-Another-PC#5-새-pc-준비) |
 
 **작업 규칙:** 사용자는 `src/main`을 쓰고 AI는 테스트·스크립트를 쓴다. 코드 블록마다 바로 아래 짧은 설명, 깊은 설명은 요청 시, 묶음 끝에 전체 테스트 1회.
 
