@@ -591,7 +591,9 @@ Windows에서 사용자가 PowerShell을 사용하고 있다면 PowerShell 문�
 - **0단계 학습 정리 완료 (2026-11-14):** vault `Project/Large-Board/0단계/`(README + A~E 5개 문서). 1단계 학습 설계는 vault `Project/Large-Board/00. 목표와 학습 커리큘럼.md`.
 - **1단계 시작 결정 6개 확정 (2026-11-14):** [Decisions](Decisions#1단계-시작에서-정한-결정-2026-11-14).
 
-**다음은 1단계(회원과 인증)의 1-A-1(시간 문제 탐침)이다.** 정확한 지점과 코드는 [인수인계 §4](Handoff-Continue-On-Another-PC#4-다음에-정확히-무엇을-하나), 스텝별 진행표는 [Step-1-Plan §2](Step-1-Plan#2-진행표-이-표를-갱신한다), 2단계는 [Step-2-Plan](Step-2-Plan)이다. **1~2단계는 다른 PC에서 진행하고 단계 종료마다 [인수인계 §12](Handoff-Continue-On-Another-PC#12-단계를-끝낼-때-wiki를-최신화하는-체크리스트)대로 Wiki를 최신화하며, 3단계부터는 이 채팅 세션이 이어간다.** 1단계에서 먼저 정할 것(시간대 처리 `Instant`, 엔티티 공통 상위 클래스 `Persistable`, 응답 DTO의 ID 문자열화, 필터 예외의 오류 응답 형식)은 [Step-1-Plan §4.2](Step-1-Plan#42-0단계에서-이월되는-항목)의 이월 항목과 연결되어 있다.
+- **1단계 1-A 완료 (2026-11-19):** 시간 정책 `Instant`([ADR-008](ADR-008-Instant-and-UTC-Datetime)), `BaseEntity`·`Persistable`([ADR-009](ADR-009-BaseEntity-Persistable-Auditing)), `Member`·직접 쓴 DDL, ID 문자열화(ArchUnit R7). 1-B-3(트랜잭션 실험)도 완료. 자세한 결과는 [Step-1-Plan §11](Step-1-Plan#11-구현-기록-1-a1-b).
+
+**다음은 1단계 1-B(가입과 비밀번호)의 마무리**다: 사용자가 가입 API의 main 코드(7개 파일)를 작성하면 이미 준비된 테스트로 검증한다. 그다음 1-C(Spring Security 필터 체인). 정확한 지점은 [인수인계 §4](Handoff-Continue-On-Another-PC#4-다음에-정확히-무엇을-하나), 진행표는 [Step-1-Plan §2](Step-1-Plan#2-진행표-이-표를-갱신한다), 2단계는 [Step-2-Plan](Step-2-Plan)이다. **작업 분담이 바뀌었다:** 1단계는 현재 이 채팅 세션(Claude Code)에서 진행 중이며, 사용자가 `src/main`을, AI가 **테스트·스크립트·측정 도구**를 작성한다(인수인계 §8). 단계 종료마다 [인수인계 §12](Handoff-Continue-On-Another-PC#12-단계를-끝낼-때-wiki를-최신화하는-체크리스트)대로 Wiki를 최신화한다.
 
 아래는 0단계 계획(완료)이다.
 

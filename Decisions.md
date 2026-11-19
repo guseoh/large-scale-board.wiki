@@ -68,6 +68,8 @@
 | 적재와 보관 | CSV + `LOAD DATA INFILE`, MySQL 볼륨 압축 보관(보관 전 바이너리 로그 정리) | [ADR-006](ADR-006-Dataset-Load-and-Snapshot), H-01 |
 | DB 타임아웃 | HikariCP 획득 1초, JDBC 연결 3초·소켓 10초 | [ADR-007](ADR-007-DB-Timeouts-and-Management-Port), MySQL 중단 훈련 |
 | 관리 포트 | 지표·헬스는 8082, 요청은 8081 | [ADR-007](ADR-007-DB-Timeouts-and-Management-Port) |
+| 시각 타입 | `Instant` + UTC 값의 `DATETIME(6)`, 저장 전 마이크로초 절단 | [ADR-008](ADR-008-Instant-and-UTC-Datetime), 1-A-1 탐침 |
+| 엔티티 공통 상위 클래스 | `BaseEntity`(`Persistable`) + JPA Auditing(`Clock` 기반) | [ADR-009](ADR-009-BaseEntity-Persistable-Auditing), 1-A-2 |
 | 작업 방식 | 0단계는 Claude가 구현했고, 1단계부터는 Claude가 정답 코드를 주고 사용자가 구현한다. 단계가 끝날 때마다 그 단계의 개념을 학습·정리한다 | 0단계는 인프라 바닥이라 빠르게 만들고, 비즈니스 단계는 직접 구현하며 배운다 |
 
 ## 1단계 시작에서 정한 결정 (2026-11-14)

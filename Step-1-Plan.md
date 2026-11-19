@@ -1,6 +1,6 @@
 # 1단계 상세 설계와 진행표: 회원과 인증
 
-> 작성 2026-11-19 · 브랜치 `phase/1-member-auth`(아직 생성 전) · 상위: [Roadmap](Roadmap) · 인수인계: [Handoff](Handoff-Continue-On-Another-PC) · 다음: [2단계](Step-2-Plan)
+> 작성 2026-11-19 · 갱신 2026-11-19(1-A 완료, 1-B 진행 중) · 브랜치 `phase/1-member-auth`(1-A는 PR #5로 병합, 1-B부터는 `phase/1b-signup`) · 상위: [Roadmap](Roadmap) · 인수인계: [Handoff](Handoff-Continue-On-Another-PC) · 다음: [2단계](Step-2-Plan)
 >
 > **작업 분담:** 1~2단계는 다른 PC에서 진행하고 Wiki·진행표를 최신화한다. 3단계부터는 이 채팅 세션에서 이어간다. 단계 종료 시 갱신 목록은 [인수인계 §12](Handoff-Continue-On-Another-PC#12-단계를-끝낼-때-wiki를-최신화하는-체크리스트).
 >
@@ -27,13 +27,13 @@
 | 스텝 | 내용 | 상태 | 날짜 | 메모 |
 | --- | --- | --- | --- | --- |
 | 0 | 결정 6개 확정, 학습 설계 | ✅ | 2026-11-14 | [Decisions](Decisions#1단계-시작에서-정한-결정-2026-11-14) |
-| **1-A-1** | **시간 문제 탐침, `Instant` 결정** | 🔄 | | 코드 제시 완료, 실행 결과 대기. 브랜치 생성 전 |
-| 1-A-2 | `BaseEntity`(`Persistable`, 시각) | ⬜ | | |
-| 1-A-3 | `Member` 엔티티·저장소·ID 할당, DDL을 직접 작성해 비교 | ⬜ | | |
-| 1-A-4 | 응답 DTO ID 문자열화, 누락 방지 장치 | ⬜ | | |
-| 1-B-1 | 가입 API와 비밀번호 해싱(BCrypt) | ⬜ | | |
-| 1-B-2 | 이메일 중복: 선조회 안티패턴 → UNIQUE | ⬜ | | |
-| 1-B-3 | 트랜잭션 실험: 프록시·self-invocation·롤백 규칙 | ⬜ | | |
+| 1-A-1 | 시간 문제 탐침, `Instant` 결정 | ✅ | 2026-11-19 | [ADR-008](ADR-008-Instant-and-UTC-Datetime). `TimeZoneProbeTest` 6개(KST 함정 재현) |
+| 1-A-2 | `BaseEntity`(`Persistable`, 시각) | ✅ | 2026-11-19 | [ADR-009](ADR-009-BaseEntity-Persistable-Auditing). `save()` SQL 2번→1번 확인 |
+| 1-A-3 | `Member` 엔티티·저장소·ID 할당, DDL을 직접 작성해 비교 | ✅ | 2026-11-19 | 직접 쓴 DDL = Hibernate DDL(조건 2개, §11.3) |
+| 1-A-4 | 응답 DTO ID 문자열화, 누락 방지 장치 | ✅ | 2026-11-19 | ArchUnit R7 + 응답 JSON 테스트 |
+| 1-B-1 | 가입 API와 비밀번호 해싱(BCrypt) | 🔄 | | **테스트와 정답 코드 완료, 사용자의 main 코드 작성 대기**(§11.4) |
+| 1-B-2 | 이메일 중복: 선조회 안티패턴 → UNIQUE | 🔄 | | 안티패턴 테스트는 main에 병합됨. 서비스 코드 대기 |
+| 1-B-3 | 트랜잭션 실험: 프록시·self-invocation·롤백 규칙 | ✅ | 2026-11-19 | `board/txlab`, 8개 테스트(§11.5). main 병합됨 |
 | 1-C-1 | Spring Security 도입, 필터 체인과 순서 | ⬜ | | |
 | 1-C-2 | 401/403을 `ProblemDetail`+`traceId`로 통일 | ⬜ | | |
 | 1-D-1 | 로그인과 Access 토큰(JWT) | ⬜ | | |
@@ -48,7 +48,9 @@
 | 1-F-5 | 장애 훈련: Refresh 탈취 재사용 | ⬜ | | |
 | 마무리 | Issue·ADR·스냅샷·용량 계산·런북 → PR → **vault 학습 문서** | ⬜ | | |
 
-마지막 완료 스텝: **0 (결정 확정)**
+마지막 완료 스텝: **1-A-4 (1-A 묶음 완료)** · 진행 중: **1-B-1/1-B-2(사용자의 main 코드 작성 대기)** · 1-B-3은 완료 · 다음: 1-B 마무리 → **1-C**
+
+> 진행 상세(결과·수치·실행 방법)는 [§11 구현 기록](#11-구현-기록-1-a1-b)이다. 새 세션은 **§11.1 "지금 이어가는 법"**부터 읽는다.
 
 ## 3. 순서도
 
@@ -115,7 +117,7 @@ flowchart TD
 | 비동기 디스패치에서 `traceId`가 비는 한계 | 비동기를 도입할 때(1단계 범위 밖) |
 | Wiki 설계 문서의 `type` 필드 예시(`about:blank`이면 생략) 정정 | 1단계 PR에 포함 |
 
-## 5. 1-A-1 시간 문제 탐침 (진행 중)
+## 5. 1-A-1 시간 문제 탐침 (완료)
 
 ### 5.1 목표와 개념
 
@@ -131,7 +133,7 @@ flowchart TD
 
 ### 5.2 탐침 코드 (저장소 복사본에서 실행해 확인한 코드)
 
-`src/test/java/io/github/guseoh/board/probe/` — 탐침이므로 1-A가 끝나면 지운다.
+> **현재:** 이 탐침은 `src/test/java/io/github/guseoh/board/probe/`의 **`TimeProbe`·`TimeProbeRepository`·`TimeZoneProbeTest`로 남겨 회귀 테스트**가 되었다(라이브러리 업그레이드 때 다시 돌린다). 아래 코드는 최초 설계 시점의 것이고 실제 파일이 정본이다.
 
 **`TimeProbe.java`**
 
@@ -272,7 +274,7 @@ expected: "2026-11-01 00:00:00.000000"
 
 KST에서 쓰고 KST에서 읽으면 변환이 상쇄되어 **조용히 맞아 보인다.** 다른 시간대의 JVM이나 JPA가 아닌 경로(JdbcTemplate, SQL, CSV)에서 읽는 순간 틀린다. 0단계 H-01에서 JPA로 넣은 행만 9시간 달랐던 것과 같은 원인이다.
 
-### 5.4 결정 (ADR-008 후보)
+### 5.4 결정 ([ADR-008](ADR-008-Instant-and-UTC-Datetime))
 
 | 대안 | 평가 |
 | --- | --- |
@@ -295,9 +297,9 @@ KST에서 쓰고 KST에서 읽으면 변환이 상쇄되어 **조용히 맞아 �
 
 ### 5.6 이 스텝의 완료 조건
 
-- [ ] 두 번째 테스트가 빨갛게 실패하는 것을 직접 봤다(`but was: "2026-10-31 15:00:00.000000"`).
-- [ ] 함정 고정 버전으로 둘 다 통과한다.
-- [ ] 생각해 볼 질문에 답할 수 있다: **Q1** KST JVM에서 `LocalDateTime`을 JPA로 되읽으면 왜 틀려 보이지 않나? **Q2** 0단계 datagen의 `TimeZone.setDefault(UTC)`와 `Instant` 방식은 무엇이 다른가? **Q3** 서버가 UTC, 개발 PC가 KST일 때 `LocalDateTime`으로 개발하면?
+- [x] 두 번째 테스트가 빨갛게 실패하는 것을 직접 봤다(`but was: "2026-10-31 15:00:00.000000"`).
+- [x] 함정 고정 버전으로 둘 다 통과한다.
+- [x] 생각해 볼 질문에 답할 수 있다: **Q1** KST JVM에서 `LocalDateTime`을 JPA로 되읽으면 왜 틀려 보이지 않나? **Q2** 0단계 datagen의 `TimeZone.setDefault(UTC)`와 `Instant` 방식은 무엇이 다른가? **Q3** 서버가 UTC, 개발 PC가 KST일 때 `LocalDateTime`으로 개발하면?
 
 ## 6. 1-A 나머지 스텝 (설계안)
 
@@ -424,8 +426,8 @@ CREATE TABLE refresh_token (
 
 | ADR | 주제 | 결정 스텝 |
 | --- | --- | --- |
-| 008 | 시각 타입은 `Instant`, DB는 UTC `DATETIME(6)` | 1-A-1 |
-| 009 | 엔티티 공통 상위 클래스와 `Persistable` | 1-A-2 |
+| [008](ADR-008-Instant-and-UTC-Datetime) ✅ | 시각 타입은 `Instant`, DB는 UTC `DATETIME(6)` | 1-A-1 |
+| [009](ADR-009-BaseEntity-Persistable-Auditing) ✅ | 엔티티 공통 상위 클래스와 `Persistable`, Auditing | 1-A-2 |
 | 010 | 비밀번호 해싱(BCrypt, 강도 값) | 1-F-2 후 |
 | 011 | 인증 방식: JWT(HS256)·Refresh 회전·해시 저장 | 1-D |
 | 012 | 보안 필터의 오류 응답 통일 | 1-C-2 |
@@ -457,6 +459,208 @@ CREATE TABLE refresh_token (
 - [ ] 자가 점검 8문항에 보지 않고 답한다.
 
 **마무리 순서:** 기록 → PR(`[1단계] 회원과 인증`, squash 병합, 본문은 진행한 것만 간단히) → **vault `Project/Large-Board/1단계/`** 학습 문서(0단계와 같은 형식: README + 묶음 문서 5개 안팎: 엔티티와 기반 / 가입과 비밀번호 / Spring Security 구조 / JWT와 토큰 운영 / 실험과 장애 훈련) → **[인수인계 §12 체크리스트](Handoff-Continue-On-Another-PC#12-단계를-끝낼-때-wiki를-최신화하는-체크리스트)대로 Wiki 최신화**(진행표·Roadmap·Home·인수인계) → [2단계](Step-2-Plan) 진입 게이트 확인.
+
+
+## 11. 구현 기록 (1-A~1-B)
+
+> 2026-11-19 기준. 이 절이 "지금까지 무엇을 만들었고, 무엇이 증명됐고, 어디서 이어가나"의 정본이다. 위 §5~§7은 설계이고, 여기는 **실제 결과**다.
+
+### 11.1 지금 이어가는 법 (새 세션은 여기부터)
+
+| 항목 | 값 |
+| --- | --- |
+| 마지막 완료 스텝 | 1-A-4(1-A 묶음), 1-B-3(트랜잭션 실험) |
+| 진행 중 | 1-B-1/1-B-2: **테스트와 정답 코드는 준비됨, 사용자의 main 코드 작성 대기** |
+| 다음 | 1-B 마무리 → 1-C(Spring Security) |
+| main에 병합된 것 | 1-A 전체(main 코드는 사용자가 작성) + 1-B의 `PasswordEncoderConfig`·의존성 + 독립 테스트(안티패턴, `txlab`) |
+| main에 **없는** 것 | 1-B 가입 API main 코드 5개와 그것에 의존하는 테스트 4개(`PasswordPolicyTest`, `SignUpRequestTest`, `MemberControllerTest`, `MemberSignUpServiceTest`) |
+| 정답 참조 | 브랜치 **`ref/1-b-answer`**(검증된 정답 main + 테스트 전체, 86개 통과) |
+| 이어서 할 일 | [인수인계 §4.1](Handoff-Continue-On-Another-PC#41-1-b-이어서-하는-법) |
+
+**작업 규칙:** 사용자는 `src/main`을 쓰고 AI는 테스트·스크립트를 쓴다. 코드 블록마다 바로 아래 짧은 설명, 깊은 설명은 요청 시, 묶음 끝에 전체 테스트 1회.
+
+### 11.2 저장소 구조 변화
+
+```text
+src/main/java/io/github/guseoh/board/
+  common/jpa/       BaseEntity, JpaAuditingConfig        (1-A-2)
+  common/security/  PasswordEncoderConfig                (1-B)
+  member/domain/    Member, Role, MemberRepository       (1-A-3)
+  member/api/       MemberResponse                       (1-A-4)
+db/schema/member.sql                                     (직접 쓴 DDL, 1-A-3)
+src/test/java/io/github/guseoh/
+  board/probe/        TimeProbe, TimeProbeRepository, TimeZoneProbeTest   (회귀 테스트로 보존)
+  board/common/jpa/   AssignedIdSaveCostTest, BaseEntityTest, MutableClock, 탐침 엔티티
+  board/member/...    MemberTest, MemberPersistenceTest, MemberSchemaTest, MemberResponseTest
+  board/txlab/        TxLabService, TxInner, TxOuter, TxLabConfig, TransactionTrapTest
+  board/architecture/ ArchitectureRules(R7 추가) + 픽스처 테스트
+  archfixture/r7/     R7 위반 픽스처
+```
+
+### 11.3 1-A 결과
+
+| 스텝 | 만든 것 | 증명한 것 |
+| --- | --- | --- |
+| 1-A-1 | 시간 탐침 → [ADR-008](ADR-008-Instant-and-UTC-Datetime) | KST JVM에서 `LocalDateTime`은 DB raw가 9시간 어긋나는데 같은 JVM에서 읽으면 정상처럼 보임(변환 상쇄). UTC JVM에서 읽으면 틀림. `Instant`는 어디서 읽어도 같음. `DATETIME(6)`은 나노초를 **반올림** |
+| 1-A-2 | `BaseEntity`, `JpaAuditingConfig` → [ADR-009](ADR-009-BaseEntity-Persistable-Auditing) | 직접 할당 ID `save()` = SQL 2번, `Persistable` = 1번. `isNew` 상태 전이. `Clock` 기반 시각, UTC 저장, 수정 시 `modifiedAt`만 변경, 마이크로초 절단 |
+| 1-A-3 | `Member`, `Role`, `MemberRepository`, `db/schema/member.sql` | 이메일 정규화(trim+소문자), 가입 시 USER·새 엔티티. **직접 쓴 DDL과 Hibernate 생성 DDL이 같음**(아래) |
+| 1-A-4 | `MemberResponse`(record, ID `String`), ArchUnit **R7** | 응답 JSON의 ID는 문자열, 해시는 응답에 없음. R7: `..api..`의 `*Response` 필드에 `long/Long` 금지(위반 픽스처로 규칙이 공허하지 않음을 확인) |
+
+**DDL 비교(결정 ⑥)에서 알게 된 것.** 손으로 쓴 DDL과 Hibernate가 만든 DDL은 **두 가지를 맞춰야** 같아졌다.
+
+1. **STRING enum은 Hibernate가 MySQL `ENUM`으로 만든다.** `@JdbcTypeCode(SqlTypes.VARCHAR)`로 `VARCHAR(20)`에 고정했다. 안 하면 enum 값 추가가 `ALTER`가 된다.
+2. **유니크 제약에 이름을 붙여야 한다**(`uniqueConstraints = @UniqueConstraint(name = "uk_member_email", ...)`). 안 붙이면 Hibernate가 해시 이름(`UK...`)을 만든다. 이 이름은 1-B에서 **중복 가입 오류를 식별하는 키**로 쓰이므로 중요하다.
+
+(`MemberSchemaTest`가 information_schema로 컬럼·인덱스·콜레이션을 비교한다. `ddl-auto: create`는 1단계 동안 유지.)
+
+### 11.4 1-B 가입 API 정답 코드
+
+> 사용자가 직접 작성할 파일들이다. 같은 코드가 `ref/1-b-answer` 브랜치에 있다. `build.gradle`의 `implementation 'org.springframework.security:spring-security-crypto'`와 `PasswordEncoderConfig`(`BCryptPasswordEncoder` 빈)는 이미 병합됐다.
+
+**`MemberErrorCode`** — 도메인별 `ErrorCode` enum. 클라이언트는 문구가 아니라 `code`로 분기한다.
+
+```java
+@RequiredArgsConstructor
+public enum MemberErrorCode implements ErrorCode {
+    MEMBER_EMAIL_DUPLICATED(HttpStatus.CONFLICT, "이미 가입된 이메일입니다."),
+    MEMBER_INVALID_PASSWORD_POLICY(HttpStatus.BAD_REQUEST, "비밀번호가 정책에 맞지 않습니다.");
+
+    private final HttpStatus status;
+    private final String message;
+
+    @Override public HttpStatus status() { return status; }
+    @Override public String code() { return name(); }
+    @Override public String message() { return message; }
+}
+```
+
+**`PasswordPolicy`** — 8자 이상, **UTF-8 72바이트 이하**. 72는 BCrypt의 한계이고 한글은 글자당 3바이트라 글자 수가 아니라 바이트로 검사한다(한글 25자 = 75바이트 거부).
+
+```java
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
+public final class PasswordPolicy {
+    static final int MIN_LENGTH = 8;
+    static final int MAX_BYTES = 72;
+
+    public static void validate(String rawPassword) {
+        if (rawPassword == null || rawPassword.length() < MIN_LENGTH) {
+            throw new BusinessException(MemberErrorCode.MEMBER_INVALID_PASSWORD_POLICY,
+                    "비밀번호는 " + MIN_LENGTH + "자 이상이어야 합니다.");
+        }
+        if (rawPassword.getBytes(StandardCharsets.UTF_8).length > MAX_BYTES) {
+            throw new BusinessException(MemberErrorCode.MEMBER_INVALID_PASSWORD_POLICY,
+                    "비밀번호는 UTF-8 기준 " + MAX_BYTES + "바이트 이하여야 합니다.");
+        }
+    }
+}
+```
+
+**`MemberSignUpService`** — 선조회 없이 DB UNIQUE에 맡기고, `saveAndFlush`로 INSERT를 즉시 보내 같은 메서드의 `catch`가 위반을 잡게 한다. `save()`만 쓰면 INSERT가 커밋 시점으로 미뤄져 예외가 메서드 밖에서 터진다.
+
+```java
+@Service
+@RequiredArgsConstructor
+public class MemberSignUpService {
+    private static final String EMAIL_UNIQUE_KEY = "uk_member_email";
+
+    private final MemberRepository memberRepository;
+    private final SnowflakeIdGenerator idGenerator;
+    private final PasswordEncoder passwordEncoder;
+
+    @Transactional
+    public Member signUp(String email, String rawPassword, String nickname) {
+        PasswordPolicy.validate(rawPassword);
+        Member member = Member.register(
+                idGenerator.nextId(), email, passwordEncoder.encode(rawPassword), nickname);
+        try {
+            return memberRepository.saveAndFlush(member);
+        } catch (DataIntegrityViolationException e) {
+            if (isEmailDuplicate(e)) {
+                throw new BusinessException(MemberErrorCode.MEMBER_EMAIL_DUPLICATED);
+            }
+            throw e;
+        }
+    }
+
+    private static boolean isEmailDuplicate(DataIntegrityViolationException e) {
+        String message = e.getMostSpecificCause().getMessage();
+        return message != null && message.contains(EMAIL_UNIQUE_KEY);
+    }
+}
+```
+
+**`SignUpRequest`** — Bean Validation은 형식만, 정책은 `PasswordPolicy`. 레코드의 기본 `toString()`은 모든 필드를 찍으므로 비밀번호를 가린다.
+
+```java
+public record SignUpRequest(
+        @NotBlank @Email @Size(max = 255) String email,
+        @NotBlank String password,
+        @NotBlank @Size(max = 30) String nickname) {
+
+    @Override
+    public String toString() {
+        return "SignUpRequest[email=" + email + ", password=****, nickname=" + nickname + "]";
+    }
+}
+```
+
+**`MemberController`** — 요청을 서비스에 넘기고 응답 DTO로 바꾸기만 한다.
+
+```java
+@RestController
+@RequestMapping("/api/v1/members")
+@RequiredArgsConstructor
+public class MemberController {
+    private final MemberSignUpService signUpService;
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public MemberResponse signUp(@Valid @RequestBody SignUpRequest request) {
+        return MemberResponse.from(
+                signUpService.signUp(request.email(), request.password(), request.nickname()));
+    }
+}
+```
+
+**기대 결과(정답을 적용했을 때):** BCrypt 해시 형식 `$2a$10$…` 60자, 같은 비밀번호도 솔트 때문에 해시가 다름, 중복 가입 409 `MEMBER_EMAIL_DUPLICATED`, **20스레드 동시 가입에서 정확히 1명 성공·19명 409·행 1개**, 응답에 비밀번호·해시 없음, ID는 문자열. `saveAndFlush`를 `save`로 바꾸면 동시 가입·중복 테스트가 실패한다(INSERT 시점 체감용 실험).
+
+### 11.5 1-B-2·1-B-3에서 재현한 함정 (테스트로 고정)
+
+| 테스트 | 결과 |
+| --- | --- |
+| `CheckThenActAntiPatternTest` | UNIQUE 없이 `existsByEmail` 선조회 → 두 요청이 모두 통과해 **중복 행 2개**(`CyclicBarrier`로 순서를 고정해 매번 재현). UNIQUE가 있으면 1개만 성공(DB가 마지막 방어선) |
+| `TransactionTrapTest` 프록시 경유 호출 | 트랜잭션 열림 |
+| 같은 클래스에서 `this.`로 호출 | **열리지 않음**(프록시 우회) |
+| `private` 메서드의 `@Transactional` | **조용히 무시** |
+| 런타임 예외 | 롤백 |
+| 체크 예외(`IOException`) | **롤백 안 되고 커밋** |
+| 체크 예외 + `rollbackFor = Exception.class` | 롤백 |
+| 안쪽(REQUIRED)의 예외를 삼킴 | **바깥 커밋이 `UnexpectedRollbackException`으로 실패**, 바깥이 넣은 행도 사라짐 |
+| 안쪽 `REQUIRES_NEW` | 안쪽만 롤백, 바깥 정상 커밋 |
+
+`txlab` 실험 빈은 `@Component`가 아니라 `TxLabConfig`를 `@Import`할 때만 등록되어 다른 테스트에 영향이 없다. 실험 코드는 **운영 코드가 아니다**.
+
+### 11.6 테스트 도구와 방법 (재사용)
+
+- **`MutableClock`**: 시간을 고정·이동한다. 1-D에서 토큰 만료 검증에 그대로 쓴다.
+- **SQL 문장 수 측정**: Hibernate `Statistics`의 prepare-statement count(로그 파싱보다 안정적).
+- **결정적 동시성 테스트**: `CyclicBarrier`/`CountDownLatch`로 "두 요청이 선조회를 모두 통과한 뒤 INSERT"를 매번 같은 순서로 재현한다. 스레드를 많이 띄우는 것만으로는 재현이 확률적이다.
+- **생성자 주입 테스트**: `@TestConstructor(autowireMode = ALL)` + `@RequiredArgsConstructor`.
+- **DB는 Testcontainers MySQL 8.4**(`TestcontainersConfiguration`). Docker가 켜져 있어야 한다.
+- 실행 규칙: 항상 `./gradlew.bat :test --tests '...'`처럼 앞에 `:`를 붙인다(`board-id` 하위 모듈 때문).
+
+### 11.7 이 스텝들에서 겪은 문제
+
+| 문제 | 해결 |
+| --- | --- |
+| 탐침 파일의 파일명·클래스명 불일치, 탐침 엔티티가 `src/main`에 있음 | 탐침과 엔티티를 `src/test`로 옮기고 정리 |
+| `MemberResponseTest`가 DB 컨테이너 없이 실패 | `@Import(TestcontainersConfiguration.class)` |
+| Hibernate가 enum을 MySQL `ENUM`으로 생성 | `@JdbcTypeCode(SqlTypes.VARCHAR)` |
+| `DATETIME(6)` 반올림으로 저장값≠읽은값 | 저장 전 `truncatedTo(MICROS)` |
+
+### 11.8 남은 1단계 일정 (요약)
+
+1-B 마무리 → 1-C(보안 필터 체인·401/403) → 1-D(JWT·Refresh 회전) → 1-E(인가·`/members/me`) → 1-F(데이터 100만, BCrypt·인덱스 실험, 장애 훈련 2건) → 마무리(Issue 5·ADR 010~012·런북·용량·**vault 학습 문서**·저장소 README 동기화). 설계는 §6~§10.
 
 ---
 

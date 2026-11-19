@@ -2,7 +2,7 @@
 
 > 작성 2026-11-19 · 대상: 이 프로젝트를 **다른 PC, 새 AI 세션**에서 이어가는 사람(미래의 나 포함)
 >
-> 이 페이지만 따라 하면 새 PC에서 **환경을 세우고, 지금 진행 중인 지점(1단계 1-A-1)부터** 이어갈 수 있다. 프로젝트의 철학과 장기 원칙은 [Home](Home)이 정본이고, 이 페이지는 **현재 상태, 새 PC 준비, 작업 규칙, 새 AI 세션 시작 방법**을 모았다. 1단계의 상세 설계와 진행표는 [1단계 상세 설계](Step-1-Plan), 전체 순서도는 [Roadmap](Roadmap)에 있다.
+> 이 페이지만 따라 하면 새 PC·새 AI 세션에서 **환경을 세우고, 지금 진행 중인 지점(1단계 1-B 마무리)부터** 이어갈 수 있다. 프로젝트의 철학과 장기 원칙은 [Home](Home)이 정본이고, 이 페이지는 **현재 상태, 새 PC 준비, 작업 규칙, 새 AI 세션 시작 방법**을 모았다. 1단계의 상세 설계와 진행표는 [1단계 상세 설계](Step-1-Plan), 전체 순서도는 [Roadmap](Roadmap)에 있다.
 
 ## 1. 반드시 기억할 세 가지
 
@@ -20,9 +20,11 @@
 | **1단계 학습 설계** | 완료. vault의 [목표와 학습 커리큘럼](https://github.com/guseoh/cs/blob/main/Project/Large-Board/00.%20%EB%AA%A9%ED%91%9C%EC%99%80%20%ED%95%99%EC%8A%B5%20%EC%BB%A4%EB%A6%AC%ED%81%98%EB%9F%BC.md). 열린 결정 6개를 **모두 제안대로 확정**([Decisions](Decisions#1단계-시작에서-정한-결정-2026-11-14)) |
 | **작업 분담(2026-11-19 합의)** | **1~2단계는 다른 PC**에서 진행하고 Wiki와 진행표를 최신화한다. **3단계부터는 원래의 이 채팅 세션**에서 이어서 진행한다. 3단계 이후의 `Step-N-Plan`은 **착수 직전에 이 세션에서 작성**한다 |
 | **2단계 학습 설계** | 완료. [2단계 상세 설계](Step-2-Plan)(스텝 19개, 진행표) |
-| **1단계 구현** | **시작 직전.** 1-A-1(시간 문제 탐침)의 코드를 제시했고 사용자의 실행 결과를 기다리는 중이다 |
-| 1단계 브랜치 | `phase/1-member-auth`는 **아직 만들어지지 않았다**(2026-11-19 로컬 저장소 확인: `main`, 변경 없음) |
-| 저장소 `README.md`·`docs/` | **과거(Phase 0~13, Pure Java 시절) 문서**다. 지금 기준이 아니다. 기준은 이 Wiki다(동기화는 할 일 목록에 있음) |
+| **1단계 구현** | **진행 중(2026-11-19 갱신).** 1-A(시간·`BaseEntity`·`Member`·ID 문자열화) 완료, 1-B-3(트랜잭션 실험) 완료, **1-B-1/1-B-2는 사용자의 main 코드 작성 대기**. 상세는 [Step-1-Plan §11](Step-1-Plan#11-구현-기록-1-a1-b) |
+| 1단계 브랜치·PR | 1-A와 1-B 일부는 PR [#5](https://github.com/guseoh/large-scale-board/pull/5)로 `main`에 병합(HEAD `5631212`). **1-B 이어서 하는 브랜치는 `phase/1b-signup`**(main에서 분기) |
+| 테스트 개수 | main 병합 시점 **72개 통과**. 1-B 정답을 모두 적용하면 **86개**(아래 4절의 보류 테스트 4개 포함) |
+| **작업 분담(현재)** | 이 채팅(Claude Code)에서 **사용자가 `src/main`을 직접 작성**하고 **AI가 테스트·스크립트·측정 도구를 작성**한다. AI는 정답 코드와 이유를 보여 준다(§8.1) |
+| 저장소 `README.md`·`docs/` | **과거(Phase 0~13, Pure Java 시절) 문서**다. 지금 기준이 아니다. 기준은 이 Wiki다. 1단계 마무리 때 동기화한다 |
 
 ## 3. 상태를 직접 확인하는 명령
 
@@ -37,26 +39,50 @@ gh issue list --state all --limit 10
 
 ## 4. 다음에 정확히 무엇을 하나
 
-**지금 지점: 1단계 1-A-1 (시간 문제 탐침).** 자세한 코드와 기대 결과는 [1단계 상세 설계 §5](Step-1-Plan#5-1-a-1-시간-문제-탐침-진행-중)에 그대로 있다.
+**지금 지점: 1단계 1-B(가입과 비밀번호) 마무리 → 1-C.** 진행표는 [Step-1-Plan §2](Step-1-Plan#2-진행표-이-표를-갱신한다), 결과·수치는 [§11](Step-1-Plan#11-구현-기록-1-a1-b).
 
-1. 브랜치를 만든다.
+### 4.1 1-B 이어서 하는 법
 
-   ```powershell
-   git switch main; git pull
-   git switch -c phase/1-member-auth
-   ```
-
-2. 탐침 파일 3개를 `src/test/java/io/github/guseoh/board/probe/`에 만든다(코드는 Step-1-Plan §5).
-3. 실행한다(앞의 `:`를 꼭 붙인다).
+1. 브랜치를 준비한다.
 
    ```powershell
-   ./gradlew.bat :test --tests '*TimeZoneProbeTest*'
+   git fetch origin; git switch main; git pull
+   git switch -c phase/1b-signup        # 이미 있으면 git switch phase/1b-signup
    ```
 
-4. **`LocalDateTime` 테스트가 빨갛게 실패**하고 `expected "2026-11-01 00:00:00.000000" but was "2026-10-31 15:00:00.000000"`이 나오는지 본다. 그다음 함정 고정 버전으로 바꿔 둘 다 통과시킨다.
-5. 결과를 새 AI 세션에 알려 주고 **1-A-2(BaseEntity와 `Persistable`)**로 넘어간다.
+2. **보류 테스트 4개를 가져온다.**(2026-11-19에 쓰던 PC는 `phase/1b-signup`에 이미 복원돼 있다. 다른 PC만 이 단계가 필요하다.) 아직 없는 main 코드에 의존해 `main` 빌드를 깨므로 `main`에는 넣지 않았다. 검증된 정답 코드와 함께 브랜치 **`ref/1-b-answer`**에 있다.
 
-> 이 단계를 **이전 PC에서 이미 끝냈다면** 그 PC의 변경은 커밋·푸시하지 않은 이상 여기에 없다. 3절 명령으로 원격에 `phase/1-member-auth`가 있는지 먼저 확인한다.
+   ```powershell
+   git checkout origin/ref/1-b-answer -- src/test/java/io/github/guseoh/board/member/domain/PasswordPolicyTest.java `
+       src/test/java/io/github/guseoh/board/member/api/SignUpRequestTest.java `
+       src/test/java/io/github/guseoh/board/member/api/MemberControllerTest.java `
+       src/test/java/io/github/guseoh/board/member/application/MemberSignUpServiceTest.java
+   ```
+
+3. **사용자가 main 코드 7개를 작성한다**(`PasswordEncoderConfig`와 `spring-security-crypto` 의존성은 이미 있다). 정답 코드와 설명은 [Step-1-Plan §11.4](Step-1-Plan#114-1-b-가입-api-정답-코드)에 있고, 같은 코드가 `ref/1-b-answer` 브랜치에 있다. 아직 없는 파일:
+
+   | 파일 | 역할 |
+   | --- | --- |
+   | `member/domain/MemberErrorCode.java` | `MEMBER_EMAIL_DUPLICATED`(409), `MEMBER_INVALID_PASSWORD_POLICY`(400) |
+   | `member/domain/PasswordPolicy.java` | 8자 이상, UTF-8 72바이트 이하 |
+   | `member/application/MemberSignUpService.java` | `saveAndFlush` + UNIQUE 위반 변환 |
+   | `member/api/SignUpRequest.java` | Bean Validation, `toString`에서 비밀번호 가림 |
+   | `member/api/MemberController.java` | `POST /api/v1/members` → 201 |
+
+4. 실행한다(앞의 `:`를 꼭 붙인다). 끝에 전체를 한 번 돌린다.
+
+   ```powershell
+   ./gradlew.bat :test --tests '*member*' --tests '*txlab*'
+   ./gradlew.bat test            # 전체 86개 통과가 기대값
+   ```
+
+5. 통과하면 PR을 올려 병합하고 **1-C(Spring Security 필터 체인, 401/403을 `ProblemDetail`+`traceId`로 통일)**로 넘어간다. 1-C에서 `starter-security`가 들어오면 가입 API 테스트가 인증 때문에 막히므로, 가입 경로를 허용하는 설정이 같이 필요하다(Step-1-Plan §7 1-C).
+
+> 이 지점을 **다른 PC에서 이미 진행했다면** 커밋·푸시하지 않은 변경은 여기에 없다. 3절 명령으로 원격 브랜치와 PR을 먼저 확인한다.
+
+### 4.2 1-B 이후의 순서
+
+1-C(필터 체인, 401/403) → 1-D(JWT, Refresh 회전, 재사용 탐지, 로그아웃) → 1-E(인가, `/members/me`, 테스트 정리) → 1-F(100만 건 데이터, BCrypt 10·12·14, `email` 인덱스, 로그인 폭주·Refresh 탈취 훈련). **측정 스크립트(datagen, k6)와 모든 테스트는 AI가 작성하고 설명**하며, 사용자는 main 코드를 작성한다. 단계가 끝나면 §12 체크리스트로 이 Wiki와 vault, 저장소 README를 갱신한다.
 
 ## 5. 새 PC 준비
 
@@ -148,13 +174,15 @@ large-scale-board 프로젝트를 이어서 진행한다. 아래 순서로 먼�
 2. vault 저장소 guseoh/cs의 Project/Large-Board/00. 목표와 학습 커리큘럼.md 와 0단계/README.md를 읽는다.
 3. 현재 상태는 과거 채팅으로 추측하지 말고 git(브랜치, 로컬 변경, 로그)과 PR·Issue로 직접 확인한다.
 4. Wiki의 "8. 작업 규칙"을 그대로 따른다. 특히 아래를 지킨다.
-   - 1단계부터 코드 구현과 학습은 이 채팅에서 한 스텝씩 진행한다. 정답 코드를 주면 내가 직접 입력·실행하고 결과를 알려준다.
-     내 프로젝트 소스는 내가 요청하기 전에는 수정하지 않는다.
+   - 1단계부터 코드 구현과 학습은 이 채팅에서 진행한다. **`src/main`은 내가 직접 작성**하고, 너는 정답 코드와 짧은 이유를
+     코드 바로 아래 설명으로 보여 준다. **테스트 코드·스크립트·측정 도구는 네가 작성**하고 설명한다. 내 `src/main`은 요청 전에는 수정하지 않는다.
+   - 속도: 묶음 단위로 빠르게 진행한다(묶음 중에는 해당 테스트만, 묶음 끝에 전체 `gradlew test` 한 번). 깊은 설명은 내가 물을 때만 한다.
+   - Lombok을 쓰고 최신·실무 스타일로 작성한다.
    - 설명은 구체적으로: 왜 필요한가, 내부에서 어떻게 동작하는가, 대안과 비용, 이 설계가 틀리는 조건, 그리고 확장 개념까지 보강한다.
    - 제시하는 코드는 내 저장소 복사본(임시 폴더)에서 먼저 실행해 검증한 뒤 준다.
    - 커밋·푸시·PR은 내가 시킬 때만 한다.
    - 한국어로, Windows PowerShell 기준으로 안내한다.
-현재 지점은 Wiki Handoff 페이지 2절·4절에 적혀 있다. 지금 상태가 그와 다른지 확인하고, 어디서부터 이어갈지 먼저 알려줘.
+현재 지점은 Wiki Handoff 페이지 2절·4절과 Step-1-Plan §11.1에 적혀 있다. 지금 상태가 그와 다른지 확인하고, 어디서부터 이어갈지 먼저 알려줘.
 ```
 
 ## 8. 작업 규칙 (정본 요약)
@@ -170,7 +198,8 @@ large-scale-board 프로젝트를 이어서 진행한다. 아래 순서로 먼�
 | 단계 마무리 학습 문서 작성 | 검토하고 다음 단계 진입을 최종 판단 |
 
 - **1단계부터는 이 채팅에서 구현과 학습을 함께 진행**한다(2026-11-14 결정). 이전 문서에 "AI가 파일을 직접 작성"하는 방식은 **0단계에만 해당**했다.
-- AI는 **프로젝트 소스를 사용자 요청 없이 수정하지 않는다.**
+- **2026-11-19 조정(1-A 진행 중 합의):** 사용자는 **`src/main`만** 직접 작성한다. **테스트 코드, 스크립트, 성능 측정 도구는 AI가 작성**하고 설명한다. 정답 코드는 처음부터 보여 주고, 설명은 각 코드 바로 아래에 짧게 붙인다(모르는 부분만 사용자가 질문). 진도는 묶음 단위로 빠르게 간다.
+- AI는 **`src/main`을 사용자 요청 없이 수정하지 않는다.**
 
 ### 8.2 설명 방식
 

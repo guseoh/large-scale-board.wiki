@@ -34,7 +34,7 @@
 | 단계 | 상태 | 브랜치 | 기록 | 메모 |
 | --- | --- | --- | --- | --- |
 | 0 | ✅ 완료 (2026-11-12) | `phase/0-foundation` | PR [#4](https://github.com/guseoh/large-scale-board/pull/4), Issue #2·#3, ADR 001~007 | 학습 문서(vault) 완료 |
-| 1 | 🔄 시작 직전 | `phase/1-member-auth`(생성 전) | [1단계 상세 설계](Step-1-Plan) | 1-A-1 진행 중 |
+| 1 | 🔄 진행 중 (1-A 완료, 1-B 진행) | `phase/1-member-auth`(1-A, PR #5) → `phase/1b-signup` | [1단계 상세 설계·진행표](Step-1-Plan), [§11 구현 기록](Step-1-Plan#11-구현-기록-1-a1-b), ADR [008](ADR-008-Instant-and-UTC-Datetime)·[009](ADR-009-BaseEntity-Persistable-Auditing) | 마지막 완료 스텝 1-A-4. 다음: 1-B 마무리 → 1-C |
 | 2 | ⬜ | `phase/2-article` | [2단계 상세 설계](Step-2-Plan) | 다른 PC에서 진행 |
 | 3~5 | ⬜ | | | 핵심 구간. **3단계부터 이 채팅 세션**에서 이어간다(`Step-N-Plan`은 착수 직전에 작성) |
 | 6~10 | ⬜ | | | 심화 구간 |

@@ -64,3 +64,25 @@ flowchart LR
 ---
 
 [← Home](Home) · [로드맵](Roadmap) · [Project Design Baseline](Project-Design-Baseline)
+
+## 1단계: 회원과 인증 (진행 중, 2026-11-19 기준 1-A 완료)
+
+### 지금까지의 아키텍처 변화
+
+- 새 계층: `member/{api,domain,application}`(경량 DDD). 공통 `common/jpa`(`BaseEntity`, Auditing), `common/security`(`PasswordEncoder` 빈).
+- **아직 보안 필터는 없다.** `spring-security-crypto`(BCrypt)만 의존성에 있고 `starter-security`는 1-C에서 들어온다. 그래서 모든 API는 아직 인증 없이 열려 있다.
+- 첫 비즈니스 테이블 `member`(직접 쓴 DDL: `db/schema/member.sql`). `ddl-auto: create`는 1단계 동안 유지하고 2단계에서 `validate`로 전환한다.
+
+### ADR
+
+| ADR | 내용 |
+| --- | --- |
+| [ADR-008](ADR-008-Instant-and-UTC-Datetime) | 시각은 `Instant`, DB는 UTC `DATETIME(6)` |
+| [ADR-009](ADR-009-BaseEntity-Persistable-Auditing) | `BaseEntity`, `Persistable`, JPA Auditing |
+
+(비밀번호 해싱 ADR-010, 인증 방식 ADR-011, 보안 필터 오류 응답 ADR-012는 해당 스텝에서 작성한다. 계획은 [Step-1-Plan §8](Step-1-Plan#8-기록-계획).)
+
+### 실측과 재현한 문제 (테스트로 남김)
+
+[Step-1-Plan §11](Step-1-Plan#11-구현-기록-1-a1-b)에 수치와 테스트 이름이 있다. 요약: 직접 할당 ID `save()`는 SQL 2번(→ `Persistable`로 1번), `LocalDateTime`은 KST JVM에서 9시간 어긋남, 선조회 중복 검사는 UNIQUE 없이 동시 요청 두 개가 모두 통과, 체크 예외·self-invocation·삼킨 예외의 트랜잭션 함정 8가지.
+
