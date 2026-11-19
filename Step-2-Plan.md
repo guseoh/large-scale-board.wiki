@@ -179,7 +179,7 @@ CREATE TABLE article (
 | `LOAD DATA` 시간 | 0단계 100만 건 약 65초 → **1,000만 건 약 11분 이상**(PK만 있을 때, 외삽) | H-01 결과 |
 | 스냅샷 | CSV 대비 약 27% 압축(0단계 759MB → 201MB) → 12GB면 약 3GB | |
 
-- **적재 위치(합의):** 1,000만 건 적재와 `ds-v1a` 스냅샷은 **현재 PC**에서 한다. 2단계의 실험·측정은 다른 PC에서 하므로 `data/snapshots/ds-v1a.tar.gz`와 `ds-v1a.manifest.md`를 그 PC로 복사해 `restore.ps1`로 복원한다(같은 MySQL 이미지 8.4.11에서만 복원된다). **측정 수치는 PC마다 다르므로 측정은 데이터를 복원한 PC에서** 하고 호스트 사양을 기록한다.
+- **적재 위치(합의):** 1단계·2단계 구현은 **다른 PC**에서 하고, 1,000만 건 적재와 `ds-v1a` 스냅샷만 **현재 PC**에서 한다. 흐름은 ① 다른 PC에서 2-A-1~2-A-3의 datagen 코드를 `phase/2-article` 브랜치에 푸시 → ② 현재 PC에서 그 브랜치를 pull해 적재·스냅샷 → ③ 스냅샷을 다른 PC로 복사. 2단계의 실험·측정은 다른 PC에서 하므로 `data/snapshots/ds-v1a.tar.gz`와 `ds-v1a.manifest.md`를 그 PC로 복사해 `restore.ps1`로 복원한다(같은 MySQL 이미지 8.4.11에서만 복원된다). **측정 수치는 PC마다 다르므로 측정은 데이터를 복원한 PC에서** 하고 호스트 사양을 기록한다.
 - **완료:** `COUNT(*)`가 1,000만, 같은 시드의 CSV SHA-256이 재현됨, `snapshot.ps1 -Version ds-v1a`로 보관, `restore.ps1`로 복원 확인.
 - **주의:** 이 데이터셋과 스냅샷은 **Git에 올리지 않는다.** 다른 PC로 옮길 때는 재생성하거나 파일을 복사한다([인수인계 §6](Handoff-Continue-On-Another-PC#6-저장소-밖에-있는-자료)).
 
