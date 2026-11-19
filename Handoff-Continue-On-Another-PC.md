@@ -23,7 +23,7 @@
 | **1단계 구현** | **진행 중(2026-11-19 갱신).** 1-A(시간·`BaseEntity`·`Member`·ID 문자열화) 완료, 1-B-3(트랜잭션 실험) 완료, **1-B-1/1-B-2는 사용자의 main 코드 작성 대기**. 상세는 [Step-1-Plan §11](Step-1-Plan#11-구현-기록-1-a1-b) |
 | 1단계 브랜치·PR | 1-A와 1-B 일부는 PR [#5](https://github.com/guseoh/large-scale-board/pull/5)로 `main`에 병합(HEAD `5631212`). **1-B 이어서 하는 브랜치는 `phase/1b-signup`**(main에서 분기) |
 | 테스트 개수 | main 병합 시점 **72개 통과**. 1-B 정답을 모두 적용하면 **86개**(아래 4절의 보류 테스트 4개 포함) |
-| **작업 PC(2026-11-19 합의)** | 1-B부터 남은 1단계는 **다른 PC**에서 이어서 진행한다. 새 PC 준비는 §5, 1-B 시작 순서는 §4.1이다. 이전 PC에는 `main`과 `ref/1-b-answer`에 없는 로컬 변경이 없다(`phase/1b-signup`의 보류 테스트 복원은 로컬 파일일 뿐 정답은 `ref/1-b-answer`와 Step-1-Plan §11.4에 있다) |
+| **작업 PC(2026-11-19 합의)** | 1-B부터 남은 1단계는 **다른 PC**에서 이어서 진행한다. 새 PC 준비는 §5, 1-B 시작 순서는 §4.1이다. 1-B 테스트 4개는 `phase/1b-signup` 브랜치에 있다(main 코드가 없어서 그 전까지 컴파일되지 않는다) |
 | **작업 분담(현재)** | 이 채팅(Claude Code)에서 **사용자가 `src/main`을 직접 작성**하고 **AI가 테스트·스크립트·측정 도구를 작성**한다. AI는 정답 코드와 이유를 보여 준다(§8.1) |
 | 저장소 `README.md`·`docs/` | **과거(Phase 0~13, Pure Java 시절) 문서**다. 지금 기준이 아니다. 기준은 이 Wiki다. 1단계 마무리 때 동기화한다 |
 
@@ -44,23 +44,16 @@ gh issue list --state all --limit 10
 
 ### 4.1 1-B 이어서 하는 법
 
-1. 브랜치를 준비한다.
+1. 브랜치를 받는다. 보류 테스트 4개가 이 브랜치에 들어 있다. main 코드가 없어서 아직 컴파일되지 않는 것이 정상이다.
 
    ```powershell
-   git fetch origin; git switch main; git pull
-   git switch -c phase/1b-signup        # 이미 있으면 git switch phase/1b-signup
+   git fetch origin
+   git switch phase/1b-signup           # 로컬에 없으면 git switch -c phase/1b-signup origin/phase/1b-signup
    ```
 
-2. **보류 테스트 4개를 가져온다.**(**이 단계가 필요하다.** 2026-11-19에 쓰던 PC의 `phase/1b-signup`에 복원해 둔 파일은 커밋·푸시하지 않은 로컬 파일이라 다른 PC에는 없다.) 아직 없는 main 코드에 의존해 `main` 빌드를 깨므로 `main`에는 넣지 않았다. 검증된 정답 코드와 함께 브랜치 **`ref/1-b-answer`**에 있다.
+2. (참고) 이 브랜치는 PR 없이 작업 브랜치로만 쓴다. main에 병합하는 것은 1-B 가입 API 코드가 모두 통과한 뒤 한 번만 한다.
 
-   ```powershell
-   git checkout origin/ref/1-b-answer -- src/test/java/io/github/guseoh/board/member/domain/PasswordPolicyTest.java `
-       src/test/java/io/github/guseoh/board/member/api/SignUpRequestTest.java `
-       src/test/java/io/github/guseoh/board/member/api/MemberControllerTest.java `
-       src/test/java/io/github/guseoh/board/member/application/MemberSignUpServiceTest.java
-   ```
-
-3. **사용자가 main 코드 7개를 작성한다**(`PasswordEncoderConfig`와 `spring-security-crypto` 의존성은 이미 있다). 정답 코드와 설명은 [Step-1-Plan §11.4](Step-1-Plan#114-1-b-가입-api-정답-코드)에 있고, 같은 코드가 `ref/1-b-answer` 브랜치에 있다. 아직 없는 파일:
+3. **사용자가 main 코드 5개를 작성한다**(`PasswordEncoderConfig`와 `spring-security-crypto` 의존성은 이미 있다). 정답 코드와 설명은 [Step-1-Plan §11.4](Step-1-Plan#114-1-b-가입-api-정답-코드)에 있고, 채팅에서도 같은 코드를 보여 준다. 아직 없는 파일:
 
    | 파일 | 역할 |
    | --- | --- |

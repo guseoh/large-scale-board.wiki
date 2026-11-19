@@ -470,11 +470,11 @@ CREATE TABLE refresh_token (
 | 항목 | 값 |
 | --- | --- |
 | 마지막 완료 스텝 | 1-A-4(1-A 묶음), 1-B-3(트랜잭션 실험) |
-| 진행 중 | 1-B-1/1-B-2: **테스트와 정답 코드는 준비됨, 사용자의 main 코드 작성 대기** |
+| 진행 중 | 1-B-1/1-B-2: **보류 테스트는 `phase/1b-signup`에 있고, 사용자의 main 코드 작성 대기** |
 | 다음 | 1-B 마무리 → 1-C(Spring Security) |
 | main에 병합된 것 | 1-A 전체(main 코드는 사용자가 작성) + 1-B의 `PasswordEncoderConfig`·의존성 + 독립 테스트(안티패턴, `txlab`) |
 | main에 **없는** 것 | 1-B 가입 API main 코드 5개와 그것에 의존하는 테스트 4개(`PasswordPolicyTest`, `SignUpRequestTest`, `MemberControllerTest`, `MemberSignUpServiceTest`) |
-| 정답 참조 | 브랜치 **`ref/1-b-answer`**(검증된 정답 main + 테스트 전체, 86개 통과) |
+| 정답 참조 | 정답 코드는 이 절(§11.4)과 채팅에 있다. 보류 테스트 4개는 브랜치 **`phase/1b-signup`**에 있다 |
 | 이어서 할 일 | [인수인계 §4.1](Handoff-Continue-On-Another-PC#41-1-b-이어서-하는-법) |
 | 작업 PC | **1-B부터 다른 PC에서 이어서 진행**(2026-11-19 합의). 새 PC 준비는 [인수인계 §5](Handoff-Continue-On-Another-PC#5-새-pc-준비) |
 
@@ -516,7 +516,7 @@ src/test/java/io/github/guseoh/
 
 ### 11.4 1-B 가입 API 정답 코드
 
-> 사용자가 직접 작성할 파일들이다. 같은 코드가 `ref/1-b-answer` 브랜치에 있다. `build.gradle`의 `implementation 'org.springframework.security:spring-security-crypto'`와 `PasswordEncoderConfig`(`BCryptPasswordEncoder` 빈)는 이미 병합됐다.
+> 사용자가 직접 작성할 파일들이다. `build.gradle`의 `implementation 'org.springframework.security:spring-security-crypto'`와 `PasswordEncoderConfig`(`BCryptPasswordEncoder` 빈)는 이미 병합됐다.
 
 **`MemberErrorCode`** — 도메인별 `ErrorCode` enum. 클라이언트는 문구가 아니라 `code`로 분기한다.
 
