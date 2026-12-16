@@ -1,8 +1,8 @@
 # 통합 강의 로드맵 V2
 
-> 2026-12-16 개편 · [PR #11](https://github.com/guseoh/large-scale-board/pull/11) 검토 중
+> 2026-12-16 개편 · [PR #11](https://github.com/guseoh/large-scale-board/pull/11) main 병합 완료
 >
-> 강의 순서의 정본은 [LEARNING_ROADMAP.md](https://github.com/guseoh/large-scale-board/blob/5452b07df9c6a44b3456e289b7a394ace91d9d01/docs/LEARNING_ROADMAP.md)이며 기존 Phase 0–13의 실험과 완료 기준은 [ROADMAP.md](https://github.com/guseoh/large-scale-board/blob/5452b07df9c6a44b3456e289b7a394ace91d9d01/docs/ROADMAP.md)에 유지한다. 아래는 탐색용 요약이다.
+> 강의 순서의 정본은 [LEARNING_ROADMAP.md](https://github.com/guseoh/large-scale-board/blob/main/docs/LEARNING_ROADMAP.md)이며 기존 Phase 0–13의 실험과 완료 기준은 [ROADMAP.md](https://github.com/guseoh/large-scale-board/blob/main/docs/ROADMAP.md)에 유지한다. 아래는 탐색용 요약이다.
 
 | Part | Chapter | 학습 주제 |
 | --- | --- | --- |
@@ -25,9 +25,9 @@
 | | C17 | 원격 통신·분산 정합성·수평 확장 |
 | | C18 | 분산 관측·배포·운영 |
 
-- **현재 다음 수업:** C01-S01 — 현재 기준점 확인과 Lombok 전환. 실제 진도는 [학습 진행표](https://github.com/guseoh/large-scale-board/blob/5452b07df9c6a44b3456e289b7a394ace91d9d01/docs/LEARNING_PROGRESS.md) 및 최신 main에서 확인한다.
-- 상세 77 Slice와 Chapter 완료 기준은 [강의 로드맵](https://github.com/guseoh/large-scale-board/blob/5452b07df9c6a44b3456e289b7a394ace91d9d01/docs/LEARNING_ROADMAP.md)을 따른다.
-- [강의 진행 지침](https://github.com/guseoh/large-scale-board/blob/5452b07df9c6a44b3456e289b7a394ace91d9d01/docs/PROJECT_HANDOFF.md) · [Wiki Home](https://github.com/guseoh/large-scale-board/wiki)
+- **현재 다음 수업:** C01-S01 — 현재 기준점 확인과 Lombok 전환. 실제 진도는 [학습 진행표](https://github.com/guseoh/large-scale-board/blob/main/docs/LEARNING_PROGRESS.md) 및 최신 main에서 확인한다.
+- 상세 77 Slice와 Chapter 완료 기준은 [강의 로드맵](https://github.com/guseoh/large-scale-board/blob/main/docs/LEARNING_ROADMAP.md)을 따른다.
+- [강의 진행 지침](https://github.com/guseoh/large-scale-board/blob/main/docs/PROJECT_HANDOFF.md) · [Wiki Home](https://github.com/guseoh/large-scale-board/wiki)
 
 ## 이전 0–11단계 계획 (보존)
 
