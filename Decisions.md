@@ -3,7 +3,7 @@
 - 게시판을 발전시키는 기술·실험 중심 실전 교재로 운영한다. AI가 파일별 완성 코드와 바로 아래 해설을 제공하고 사용자가 직접 구현한다.
 - Lombok을 적용하며 JPA 관계/ERD 전수 학습용 테이블 확대는 별도 학습으로 분리한다. 필수 데이터 제약·트랜잭션·인증은 유지한다.
 - C01–C18 / 77 Slice 로드맵을 구성했다. 기존 Phase 0–13 실험 완료 기준은 유지한다. 블로그는 선택 심화, 배포는 후반부 학습 실험 범위다.
-- 근거: [프로젝트 개편 PR #11](https://github.com/guseoh/large-scale-board/pull/11), [중앙 Wiki의 BLR-0028 검토 PR](https://github.com/guseoh/cs/pull/163), [강의 지침](https://github.com/guseoh/large-scale-board/blob/5452b07df9c6a44b3456e289b7a394ace91d9d01/docs/PROJECT_HANDOFF.md). PR 검토 중이며 실제 Lombok 적용 및 기능 실험은 이후 Slice에서 검증한다.
+- 근거: [프로젝트 개편 PR #11](https://github.com/guseoh/large-scale-board/pull/11), [중앙 Wiki의 BLR-0028 병합 PR](https://github.com/guseoh/cs/pull/163), [강의 지침](https://github.com/guseoh/large-scale-board/blob/main/docs/PROJECT_HANDOFF.md). 두 PR은 main에 병합되었으며 실제 Lombok 적용 및 기능 실험은 이후 Slice에서 검증한다.
 
 아래 기존 설계 결정 및 ADR 목록은 당시 이력을 보존한다. 달라진 학습 순서·범위에 관한 과거 내용은 현재 학습의 선행 조건으로 자동 적용하지 않는다. 개별 ADR의 기술 채택 여부는 해당 Slice의 요구와 검증으로 재확인한다.
 
