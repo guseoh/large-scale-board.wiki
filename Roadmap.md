@@ -1,3 +1,41 @@
+# 통합 강의 로드맵 V2
+
+> 2026-12-16 개편 · [PR #11](https://github.com/guseoh/large-scale-board/pull/11) 검토 중
+>
+> 강의 순서의 정본은 [LEARNING_ROADMAP.md](https://github.com/guseoh/large-scale-board/blob/5452b07df9c6a44b3456e289b7a394ace91d9d01/docs/LEARNING_ROADMAP.md)이며 기존 Phase 0–13의 실험과 완료 기준은 [ROADMAP.md](https://github.com/guseoh/large-scale-board/blob/5452b07df9c6a44b3456e289b7a394ace91d9d01/docs/ROADMAP.md)에 유지한다. 아래는 탐색용 요약이다.
+
+| Part | Chapter | 학습 주제 |
+| --- | --- | --- |
+| 실행 가능한 게시판 | C01 | 기반 환경·Lombok |
+| | C02 | 게시글 API |
+| | C03 | 회원·인증·인가 |
+| | C04 | 대용량 목록·SQL·ID |
+| | C05 | 계층형 댓글 |
+| 트래픽과 데이터 처리 | C06 | 좋아요·동시성 |
+| | C07 | 조회수·쓰기 트래픽 |
+| | C08 | 이벤트·Kafka·Outbox |
+| | C09 | 인기글·랭킹 |
+| | C10 | CQRS·캐시·읽기 최적화 |
+| 백엔드 확장과 통합 검증 | C11 | Spring Batch |
+| | C12 | 검색·OpenSearch |
+| | C13 | 분산 데이터베이스 |
+| | C14 | 성능 분석·튜닝 |
+| | C15 | 통합 검증·장애 대응 |
+| 분산 시스템과 운영 | C16 | Modular Monolith·MSA |
+| | C17 | 원격 통신·분산 정합성·수평 확장 |
+| | C18 | 분산 관측·배포·운영 |
+
+- **현재 다음 수업:** C01-S01 — 현재 기준점 확인과 Lombok 전환. 실제 진도는 [학습 진행표](https://github.com/guseoh/large-scale-board/blob/5452b07df9c6a44b3456e289b7a394ace91d9d01/docs/LEARNING_PROGRESS.md) 및 최신 main에서 확인한다.
+- 상세 77 Slice와 Chapter 완료 기준은 [강의 로드맵](https://github.com/guseoh/large-scale-board/blob/5452b07df9c6a44b3456e289b7a394ace91d9d01/docs/LEARNING_ROADMAP.md)을 따른다.
+- [강의 진행 지침](https://github.com/guseoh/large-scale-board/blob/5452b07df9c6a44b3456e289b7a394ace91d9d01/docs/PROJECT_HANDOFF.md) · [Wiki Home](https://github.com/guseoh/large-scale-board/wiki)
+
+## 이전 0–11단계 계획 (보존)
+
+[0–5단계 상세](Steps-0-to-5) · [6–11단계 상세](Steps-6-to-11) · [이전 Roadmap 수정 이력](https://github.com/guseoh/large-scale-board/wiki/Roadmap/_history)
+
+<details>
+<summary>이전 Roadmap 원문 펼치기 (2026-11-19 기준, 현재 진도 아님)</summary>
+
 # 전체 로드맵 (0~11단계)
 
 > 기준일: 2026-11-11 · 출처: 학습 설계서(확정본)
@@ -141,3 +179,6 @@ flowchart LR
 ---
 
 [← Home](Home) · [로드맵](Roadmap) · [Project Design Baseline](Project-Design-Baseline)
+
+
+</details>
