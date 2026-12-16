@@ -2,14 +2,14 @@
 
 **현재 학습 · V2**
 - [로드맵 요약](https://github.com/guseoh/large-scale-board/wiki/Roadmap)
-- [상세 로드맵](https://github.com/guseoh/large-scale-board/blob/5452b07df9c6a44b3456e289b7a394ace91d9d01/docs/LEARNING_ROADMAP.md)
-- [진행표](https://github.com/guseoh/large-scale-board/blob/5452b07df9c6a44b3456e289b7a394ace91d9d01/docs/LEARNING_PROGRESS.md)
-- [강의 및 Slice 지침](https://github.com/guseoh/large-scale-board/blob/5452b07df9c6a44b3456e289b7a394ace91d9d01/docs/PROJECT_HANDOFF.md)
-- [ChatGPT 지침](https://github.com/guseoh/large-scale-board/blob/5452b07df9c6a44b3456e289b7a394ace91d9d01/docs/CHATGPT_PROJECT_INSTRUCTIONS.md)
+- [상세 로드맵](https://github.com/guseoh/large-scale-board/blob/main/docs/LEARNING_ROADMAP.md)
+- [진행표](https://github.com/guseoh/large-scale-board/blob/main/docs/LEARNING_PROGRESS.md)
+- [강의 및 Slice 지침](https://github.com/guseoh/large-scale-board/blob/main/docs/PROJECT_HANDOFF.md)
+- [ChatGPT 지침](https://github.com/guseoh/large-scale-board/blob/main/docs/CHATGPT_PROJECT_INSTRUCTIONS.md)
 - [개편 PR #11](https://github.com/guseoh/large-scale-board/pull/11)
 
 **실험·검증**
-- [Phase 0–13 상세 실험](https://github.com/guseoh/large-scale-board/blob/5452b07df9c6a44b3456e289b7a394ace91d9d01/docs/ROADMAP.md)
+- [Phase 0–13 상세 실험](https://github.com/guseoh/large-scale-board/blob/main/docs/ROADMAP.md)
 - [실험 환경](Experiment-Environment)
 - [성능·장애·실험 방식](Performance-and-Failure-Practice)
 - [실험 기록 템플릿](Experiment-Record-Template)
