@@ -1,3 +1,8 @@
+> [!IMPORTANT]
+> **2026-12-16 개편:** 이 페이지의 기존 내용은 2026-11-19 당시의 인수인계 기록이다. 현재 학습은 [Wiki Home](https://github.com/guseoh/large-scale-board/wiki), [강의 로드맵 V2](https://github.com/guseoh/large-scale-board/blob/5452b07df9c6a44b3456e289b7a394ace91d9d01/docs/LEARNING_ROADMAP.md), [학습 진행표](https://github.com/guseoh/large-scale-board/blob/5452b07df9c6a44b3456e289b7a394ace91d9d01/docs/LEARNING_PROGRESS.md), [강의·Slice 지침](https://github.com/guseoh/large-scale-board/blob/5452b07df9c6a44b3456e289b7a394ace91d9d01/docs/PROJECT_HANDOFF.md)을 우선 확인한다. 개편 [PR #11](https://github.com/guseoh/large-scale-board/pull/11)은 검토 중이다. 이전 환경·브랜치·회원 가입 진도를 현재 상태로 사용하지 않는다. 다음 수업은 C01-S01 Lombok 전환이며 최신 main과 실제 코드·검증 상태를 다시 확인한다.
+
+---
+
 # 인수인계: 다른 PC에서 이어서 진행하기
 
 > 작성 2026-11-19 · 대상: 이 프로젝트를 **다른 PC, 새 AI 세션**에서 이어가는 사람(미래의 나 포함)
