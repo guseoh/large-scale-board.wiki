@@ -2,7 +2,7 @@
 
 > Java/Spring 백엔드 실전 학습 프로젝트 · 2026-12-16 개편
 >
-> 새로운 C01~C18 학습 체계는 [문서 개편 PR #11](https://github.com/guseoh/large-scale-board/pull/11)에서 검토 중이다. 기존 0~11단계 자료는 과거 설계·실험 기록이며 현재 진도 지침이 아니다.
+> 새로운 C01–C18 학습 체계는 [문서 개편 PR #11](https://github.com/guseoh/large-scale-board/pull/11)에서 검토 중이다. 기존 0–11단계 자료는 과거 설계·실험 기록이며 현재 진도 지침이 아니다.
 
 하나의 게시판을 직접 구현하고 발전시키면서 대규모 데이터 처리, 동시성, Redis, Kafka, 분산 시스템, 성능 분석 및 장애 대응을 경험한다. 기술 도입의 이유와 실제 동작, 대안의 비용을 코드와 실험으로 이해한다. 결과물 자체보다 학습 과정이 중요하다.
 
@@ -15,7 +15,7 @@
 | [학습 진행표](https://github.com/guseoh/large-scale-board/blob/5452b07df9c6a44b3456e289b7a394ace91d9d01/docs/LEARNING_PROGRESS.md) | 구현 상태와 다음 작업 (개편 기준) |
 | [강의·Slice 지침](https://github.com/guseoh/large-scale-board/blob/5452b07df9c6a44b3456e289b7a394ace91d9d01/docs/PROJECT_HANDOFF.md) | 파일별 완성 코드와 코드 바로 아래 해설, 실험·검증 |
 | [ChatGPT 프로젝트 지침](https://github.com/guseoh/large-scale-board/blob/5452b07df9c6a44b3456e289b7a394ace91d9d01/docs/CHATGPT_PROJECT_INSTRUCTIONS.md) | 채팅용 설정 참고본 |
-| [Phase 0~13 실험 기준](https://github.com/guseoh/large-scale-board/blob/5452b07df9c6a44b3456e289b7a394ace91d9d01/docs/ROADMAP.md) | 기존 상세 학습·실험·완료 기준 |
+| [Phase 0–13 실험 기준](https://github.com/guseoh/large-scale-board/blob/5452b07df9c6a44b3456e289b7a394ace91d9d01/docs/ROADMAP.md) | 기존 상세 학습·실험·완료 기준 |
 
 **다음 수업: C01-S01 — 현재 기준점 확인 및 Lombok 적용.** 기존 Article 생성·상세 조회 구현을 재사용한다. 시작 전에 PR 상태, 최신 main, 실제 코드·테스트와 진행표를 대조한다. 위 링크는 개편 PR의 확인된 커밋 기준이며 병합 후에는 저장소 main의 docs를 사용한다.
 
@@ -39,7 +39,7 @@
 이전 기록의 결과와 맥락은 보존한다. 과거 단계 번호, 기술 선택, 환경, 진행 상태는 현재 개편안의 선행 조건 또는 현재 실행 상태로 간주하지 않는다.
 
 - [과거 Home 전체 이력](https://github.com/guseoh/large-scale-board/wiki/Home/_history)
-- [0~5단계 상세](Steps-0-to-5) · [6~11단계 상세](Steps-6-to-11) · [0단계 설계](Step-0-Design)
+- [0–5단계 상세](Steps-0-to-5) · [6–11단계 상세](Steps-6-to-11) · [0단계 설계](Step-0-Design)
 - [Project-Design-Baseline](Project-Design-Baseline) · [System-Scope-and-Data-Model](System-Scope-and-Data-Model) · [Code-Structure-DDD](Code-Structure-DDD)
 - [이전 다른 PC 인수인계](Handoff-Continue-On-Another-PC) · [1단계 진행표](Step-1-Plan) · [2단계 진행표](Step-2-Plan) · [Spring-JPA-Learning-Map](Spring-JPA-Learning-Map)
 
