@@ -2,7 +2,7 @@
 
 > Java/Spring 백엔드 실전 학습 프로젝트 · 2026-12-16 개편
 >
-> 새로운 C01–C18 학습 체계는 [문서 개편 PR #11](https://github.com/guseoh/large-scale-board/pull/11)에서 검토 중이다. 기존 0–11단계 자료는 과거 설계·실험 기록이며 현재 진도 지침이 아니다.
+> 새로운 C01–C18 학습 체계는 [문서 개편 PR #11](https://github.com/guseoh/large-scale-board/pull/11)을 통해 main에 병합되었다. 기존 0–11단계 자료는 과거 설계·실험 기록이며 현재 진도 지침이 아니다.
 
 하나의 게시판을 직접 구현하고 발전시키면서 대규모 데이터 처리, 동시성, Redis, Kafka, 분산 시스템, 성능 분석 및 장애 대응을 경험한다. 기술 도입의 이유와 실제 동작, 대안의 비용을 코드와 실험으로 이해한다. 결과물 자체보다 학습 과정이 중요하다.
 
@@ -11,13 +11,13 @@
 | 문서 | 역할 |
 | --- | --- |
 | [Roadmap](Roadmap) | 새 로드맵 요약 및 기존 계획 연결 |
-| [상세 강의 로드맵](https://github.com/guseoh/large-scale-board/blob/5452b07df9c6a44b3456e289b7a394ace91d9d01/docs/LEARNING_ROADMAP.md) | 18 Chapter · 77 Slice · 완료 기준 |
-| [학습 진행표](https://github.com/guseoh/large-scale-board/blob/5452b07df9c6a44b3456e289b7a394ace91d9d01/docs/LEARNING_PROGRESS.md) | 구현 상태와 다음 작업 (개편 기준) |
-| [강의·Slice 지침](https://github.com/guseoh/large-scale-board/blob/5452b07df9c6a44b3456e289b7a394ace91d9d01/docs/PROJECT_HANDOFF.md) | 파일별 완성 코드와 코드 바로 아래 해설, 실험·검증 |
-| [ChatGPT 프로젝트 지침](https://github.com/guseoh/large-scale-board/blob/5452b07df9c6a44b3456e289b7a394ace91d9d01/docs/CHATGPT_PROJECT_INSTRUCTIONS.md) | 채팅용 설정 참고본 |
-| [Phase 0–13 실험 기준](https://github.com/guseoh/large-scale-board/blob/5452b07df9c6a44b3456e289b7a394ace91d9d01/docs/ROADMAP.md) | 기존 상세 학습·실험·완료 기준 |
+| [상세 강의 로드맵](https://github.com/guseoh/large-scale-board/blob/main/docs/LEARNING_ROADMAP.md) | 18 Chapter · 77 Slice · 완료 기준 |
+| [학습 진행표](https://github.com/guseoh/large-scale-board/blob/main/docs/LEARNING_PROGRESS.md) | 구현 상태와 다음 작업 (개편 기준) |
+| [강의·Slice 지침](https://github.com/guseoh/large-scale-board/blob/main/docs/PROJECT_HANDOFF.md) | 파일별 완성 코드와 코드 바로 아래 해설, 실험·검증 |
+| [ChatGPT 프로젝트 지침](https://github.com/guseoh/large-scale-board/blob/main/docs/CHATGPT_PROJECT_INSTRUCTIONS.md) | 채팅용 설정 참고본 |
+| [Phase 0–13 실험 기준](https://github.com/guseoh/large-scale-board/blob/main/docs/ROADMAP.md) | 기존 상세 학습·실험·완료 기준 |
 
-**다음 수업: C01-S01 — 현재 기준점 확인 및 Lombok 적용.** 기존 Article 생성·상세 조회 구현을 재사용한다. 시작 전에 PR 상태, 최신 main, 실제 코드·테스트와 진행표를 대조한다. 위 링크는 개편 PR의 확인된 커밋 기준이며 병합 후에는 저장소 main의 docs를 사용한다.
+**다음 수업: C01-S01 — 현재 기준점 확인 및 Lombok 적용.** 기존 Article 생성·상세 조회 구현을 재사용한다. 시작 전에 PR 상태, 최신 main, 실제 코드·테스트와 진행표를 대조한다. 현재 문서 링크는 저장소 main을 기준으로 한다.
 
 ## 학습 운영 원칙
 
@@ -45,4 +45,4 @@
 
 ## 기록 역할
 
-README는 프로젝트 소개와 로드맵 요약, 저장소 docs는 현재 강의·진도 정본, Wiki는 설계·실험 자료 및 인수인계의 탐색 허브다. Issue/PR은 중요한 검증 근거와 변경 이력을 보존한다. [중앙 AI Wiki](https://github.com/guseoh/cs/pull/163)는 공통 학습 방향을 기록하는 검토 PR이다.
+README는 프로젝트 소개와 로드맵 요약, 저장소 docs는 현재 강의·진도 정본, Wiki는 설계·실험 자료 및 인수인계의 탐색 허브다. Issue/PR은 중요한 검증 근거와 변경 이력을 보존한다. [중앙 AI Wiki](https://github.com/guseoh/cs/blob/main/Wiki/decisions/BLR-0028.md)는 공통 학습 방향의 확정 기록이다.
